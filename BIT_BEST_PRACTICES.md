@@ -4,12 +4,15 @@ Living document. Update this whenever a non-obvious pattern is discovered.
 
 ## Contract First
 
-- The app enforces the contract in `bitContractV1.json`.
+- The public BitRuntime is a fixed sandbox.
 - Every built bit package must stay under 2 MB.
-- For ZIP bits, the upload function checks compressed ZIP size, extracted file size, and canonical source + manifest size.
-- A published version is immutable: `source + manifest + assets + runtime` produces a package hash. Updating a bit creates a new package/version.
+- A published version is immutable: `source + plethora.json metadata + resolved registry dependencies + runtime` produces a package hash.
+- Public bits may use only self-contained code plus approved, exact-version Plethora Library Registry dependencies.
+- Public bits do not have general internet access. The registry is the only external load path.
+- Packaged bit assets are not available. Keep data and visuals inline, procedural, or supplied by approved registry libraries.
+- Camera input, microphone/audio input, and media capture APIs are not available.
+- Output sound is available only when declared: `backgroundMusic` for `ctx.music`, `audio` for action sounds and raw Web Audio.
 - Run `npm run build` for single-file bits and `npm run check` before upload.
-- For package directories, run `node scripts/check-package.js ./zip-build --write-manifest` to fill asset descriptors.
 - Bits do not own global document surfaces. Mount DOM with `ctx.createRoot()` and canvases with `ctx.createCanvas2D()` or `ctx.createCanvas()`.
 
 ## Permissions
@@ -18,12 +21,11 @@ Permissions are not decoration. If a bit does not declare a permission, that API
 
 | Permission | Required for |
 |---|---|
-| `audio` | `AudioContext`, `new Audio()`, `ctx.audio`, `ctx.assets.audio()` |
-| `camera` | `ctx.camera`, video `getUserMedia` |
+| `backgroundMusic` | `ctx.music` runtime-managed background music beds |
+| `audio` | `AudioContext`, `new Audio()`, `ctx.audio` |
 | `haptics` | `ctx.platform.haptic()`, `navigator.vibrate()` |
-| `microphone` | `ctx.microphone`, audio `getUserMedia` |
 | `motion` | `ctx.motion`, device motion/orientation events |
-| `networkFetch` | `ctx.fetch`, `fetch`, `ctx.loadScript`, external script/image/media URLs |
+| `networkFetch` | approved registry script/module loading through `ctx.loadScript` or `ctx.importModule` |
 | `storage` | `ctx.storage`, `localStorage`, `sessionStorage` |
 
 Declare only what the bit actually uses:
@@ -43,41 +45,32 @@ window.plethoraBit = {
 };
 ```
 
-## Network
+## Network And Library Dependencies
 
-- Network access requires `permissions: ['networkFetch']`.
-- Runtime network access is limited to approved CDN hosts from `bitContractV1.json`.
-- Do not call random APIs from bits. If the bit needs data, package it as an asset or host static data on an approved CDN.
-- Use `ctx.loadScript(url)` for CDN libraries. It is deduped and auto-managed by the runtime.
-- Approved hosts currently include `ajax.googleapis.com`, `code.playcanvas.com`, `cdn.jsdelivr.net`, `cdn.skypack.dev`, `cdnjs.cloudflare.com`, `esm.sh`, `fonts.googleapis.com`, `fonts.gstatic.com`, `ga.jspm.io`, `jspm.dev`, and `unpkg.com`.
+- General network access is unavailable.
+- Public/published bits may load external code only from the Plethora Library Registry, currently `https://libs.plethora.studio`.
+- Registry library loading requires `permissions: ['networkFetch']`.
+- Declare dependencies in `plethora.json` as exact approved pins, for example `dependencies: ["three@0.164.1"]`.
+- Upload/publish resolves dependency pins into immutable snapshot metadata: `name`, `version`, `url`, `sha256`, `size`, `mime`, and `kind`.
+- Do not use `fetch`, `ctx.fetch`, `XMLHttpRequest`, sockets, workers, `latest`, semver ranges, public CDN imports, arbitrary external script/module URLs, or remote media/data files.
+- Do not call random APIs from bits. Keep required data inline/procedural, or use an approved registry dependency.
+- Use `ctx.loadScript(url)` or `ctx.importModule(url)` only with the resolved Plethora-hosted registry URL.
 
-## CDN Libraries With Wasm Or Secondary Downloads
+## Registry Libraries With Secondary Downloads
 
 Some libraries load more files after the first script tag, such as `.wasm`,
-`.data`, model, graph, worker, or packed asset files. MediaPipe and PlayCanvas
-fall into this category.
+`.data`, worker, or packed support files.
 
-- Declare `networkFetch` for the loader script and every secondary fetch.
-- Keep every secondary URL on an approved CDN host. A library loaded from
-  `cdn.jsdelivr.net` may still fail if it later fetches from another host.
+- Declare `networkFetch` for the loader script and every registry-hosted secondary file.
+- Keep every secondary URL under the same immutable Plethora-hosted registry version.
 - Prefer `ctx.loadScript()` for the first script, and pass the library a
   `locateFile` option when it supports one so follow-up files stay on the same
-  approved CDN.
-- Declare the runtime permissions the library actually uses. For example, a
-  hand-tracking bit usually needs `camera` and `networkFetch`; add `audio` or
-  `haptics` only if the bit uses those APIs too.
-- Old MediaPipe Solutions bundles can be brittle in mobile WebViews while
-  downloading packed assets. If you use `@mediapipe/hands`, copy the
-  compatibility pattern from `creative-bits/hand_keypoints.js` instead of
-  loading `hands.js` raw.
+  approved registry base.
+- Do not use libraries that require camera, microphone, or arbitrary external downloads in public bits.
 
 ```js
-const MP_BASE = 'https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240';
-
-await ctx.loadScript(MP_BASE + '/hands.js');
-const hands = new window.Hands({
-  locateFile: (file) => MP_BASE + '/' + file,
-});
+const THREE_URL = 'https://libs.plethora.studio/three/0.164.1/three.module.js';
+const THREE = await ctx.importModule(THREE_URL);
 ```
 
 ## Lifecycle
@@ -91,11 +84,12 @@ const hands = new window.Hands({
 ## Surface Ownership
 
 - Use `ctx.createRoot()` for HTML UI. It is appended inside the bit container and removed automatically.
+- If a WebGL, Three.js, shader, or VFX library creates its own output canvas, visible text and controls may be covered by that layer. Put instructional copy in a separate `ctx.createRoot({ style: 'background:transparent;pointer-events:none;z-index:2147483647;' })` overlay after the renderer is created.
 - Use `ctx.createCanvas2D()` for normal 2D canvas work.
 - Use `ctx.createCanvas({ touchAction: 'none' })` for WebGL, shader work, Three.js, or custom renderers.
 - Do not call `document.createElement('canvas')`.
 - Do not append to `document.body` or `document.documentElement`.
-- Do not create script tags manually. Use `ctx.loadScript()` for approved CDN libraries.
+- Do not create script tags manually. Use `ctx.loadScript()` or `ctx.importModule()` for declared Plethora Library Registry dependencies.
 - Do not call raw `requestAnimationFrame`; use `ctx.raf()`.
 - Do not add global listeners directly; use `ctx.listen(window, ...)` or `ctx.listen(document, ...)` when a global listener is truly needed.
 
@@ -113,6 +107,7 @@ const hands = new window.Hands({
 - Use `{ passive: false }` and `e.preventDefault()` when a touch should not scroll the WebView.
 - Keep controls above `ctx.safeArea.bottom`. The bottom strip belongs to the feed gesture.
 - If the bit uses haptics, declare `permissions: ['haptics']`.
+- For finger-follow visuals, update the target position immediately on input. Avoid frame-count easing like `x += (target - x) * 0.06`; it turns into visible lag when mobile frame cadence changes. If smoothing is intentional, compute it from `dt`, for example `alpha = 1 - Math.exp(-followRate * dtSec)`, and use a high follow rate while the finger is down.
 
 ## Animation
 
@@ -120,12 +115,24 @@ const hands = new window.Hands({
 - `cb` receives `dt` in milliseconds. Convert with `dt / 1000`.
 - Clamp simulation deltas for games: `const dtSec = Math.min(dt / 1000, 0.05)`.
 - The runtime cancels loops on destroy and pauses them when the bit is backgrounded.
+- Cache WebGL programs, buffers, uniform locations, and attribute locations before the animation loop. Do not call `gl.getUniformLocation()` or rebuild shaders/buffers inside `ctx.raf()`.
 
-## Audio
+## Background Music And Audio
 
-- Declare `permissions: ['audio']` before using audio.
-- Resume `AudioContext` on the first user gesture.
+- Declare `permissions: ['backgroundMusic']` before using `ctx.music`.
+- Use `ctx.music` for subtle, low-volume background beds. Start it from the first user gesture and keep it optional.
+- Declare `permissions: ['audio']` before using action sounds, `AudioContext`, `new Audio()`, or `ctx.audio`.
+- Resume custom `AudioContext` on the first user gesture.
+- Audio input is not available.
 - Design for silent mode. Audio should never be the only feedback channel.
+- Do a sound pass for games, toys, and expressive sketches: background music for mood, short action sounds for taps, wins, misses, and transitions.
+
+```js
+let music;
+ctx.listen(canvas, 'touchstart', () => {
+  music ||= ctx.music.play({ preset: 'ambient', volume: 0.16, fadeInMs: 600 });
+}, { once: true });
+```
 
 ```js
 let audioCtx;
@@ -138,47 +145,6 @@ ctx.listen(canvas, 'touchstart', () => {
   audioCtx.resume();
 }, { once: true });
 ```
-
-## Assets
-
-Use ZIP packages for local images, audio, JSON, shaders, or models.
-
-```text
-my-bit/
-  main.js
-  manifest.json
-  assets/
-    background.webp
-    tap.mp3
-```
-
-The manifest should describe every asset:
-
-```json
-{
-  "schemaVersion": 1,
-  "runtime": "plethora-bit@1",
-  "entry": "main.js",
-  "title": "My Bit",
-  "description": "A tiny interactive scene.",
-  "tags": ["creative"],
-  "permissions": ["audio"],
-  "assets": [
-    {
-      "path": "tap.mp3",
-      "mime": "audio/mpeg",
-      "size": 12345,
-      "sha256": "sha256:...",
-      "role": "sfx"
-    }
-  ]
-}
-```
-
-- Asset paths are relative to `assets/`.
-- Use `ctx.assets.url('background.webp')` for URLs.
-- Use `ctx.assets.image()`, `ctx.assets.audio()`, `ctx.assets.json()`, or `ctx.assets.text()` for loaded assets.
-- Raw JavaScript uploads cannot declare assets.
 
 ## Platform Events
 
@@ -207,9 +173,8 @@ plethora upload dist/bit.js --title "My Bit" --tags creative
 ZIP package:
 
 ```bash
-node scripts/check-package.js ./zip-build --write-manifest
 cd zip-build
-Compress-Archive -Path main.js,manifest.json,assets -DestinationPath ../my-bit.zip -Force
+Compress-Archive -Path main.js,plethora.json -DestinationPath ../my-bit.zip -Force
 cd ..
 plethora upload my-bit.zip --title "My Bit"
 ```
@@ -219,10 +184,12 @@ plethora upload my-bit.zip --title "My Bit"
 - [ ] `window.plethoraBit` assigned at top level
 - [ ] `meta.title`, `meta.author`, `meta.description`, `meta.tags`, `meta.permissions` filled in
 - [ ] Permissions match actual API usage
+- [ ] Sound pass considered: background music and action audio added when useful, or intentionally omitted
+- [ ] No packaged bit assets or asset declarations
+- [ ] No camera input, microphone/audio input, or media capture APIs
 - [ ] UI is mounted only through ctx surface helpers
-- [ ] External URLs use approved CDN hosts only
+- [ ] External libraries are declared as approved, exact-version Plethora Library Registry dependencies
 - [ ] Package is under 2 MB
-- [ ] ZIP assets have `path`, `mime`, `size`, `sha256`, and optional `role`
 - [ ] `ctx.platform.ready()` called at end of `init`
 - [ ] `ctx.platform.start()` called on first user touch
 - [ ] Using `ctx.listen()` and `ctx.raf()`

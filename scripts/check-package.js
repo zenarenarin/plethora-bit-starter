@@ -16,7 +16,7 @@ const {
 } = require('../lib/bit-contract');
 
 const args = process.argv.slice(2);
-const writeManifest = args.includes('--write-manifest');
+const writeManifest = args.includes('--write-plethora-json') || args.includes('--write-manifest');
 const targetArg = args.find(arg => !arg.startsWith('--'));
 const defaultTarget = fs.existsSync('dist/bit.js') ? 'dist/bit.js' : 'src/index.js';
 const target = path.resolve(targetArg || defaultTarget);
@@ -39,11 +39,10 @@ try {
     const result = checkPackageDirectory(target, { writeManifest });
     console.log(`OK: package directory ${target}`);
     console.log(`  entry: ${path.relative(target, result.entryPath).replace(/\\/g, '/')}`);
-    console.log(`  manifest: ${path.relative(target, result.manifestPath).replace(/\\/g, '/')}`);
-    console.log(`  assets: ${result.assetCount}`);
+    console.log(`  metadata: ${path.relative(target, result.manifestPath).replace(/\\/g, '/')}`);
     console.log(`  extracted size: ${formatBytes(result.extractedBytes)} / ${formatBytes(BIT_MAX_PACKAGE_BYTES)}`);
     console.log(`  canonical package: ${formatBytes(result.packageBytes)} / ${formatBytes(BIT_MAX_PACKAGE_BYTES)}`);
-    if (writeManifest) console.log('  manifest descriptors written');
+    if (writeManifest) console.log('  plethora.json normalized');
     return;
   }
 
@@ -51,7 +50,7 @@ try {
     assertFileSize('ZIP file', stat.size);
     console.log(`OK: zip file ${target}`);
     console.log(`  compressed size: ${formatBytes(stat.size)} / ${formatBytes(BIT_MAX_PACKAGE_BYTES)}`);
-    console.log('  note: the upload function will also validate extracted size, manifest descriptors, and package hash');
+    console.log('  note: the upload function will also validate extracted size, metadata descriptors, and package hash');
     return;
   }
 
@@ -71,7 +70,7 @@ try {
     console.log(`  title: ${manifest.title}`);
     console.log(`  permissions: ${manifest.permissions.length ? manifest.permissions.join(', ') : '(none)'}`);
     console.log(`  canonical package: ${formatBytes(packageBytes)} / ${formatBytes(BIT_MAX_PACKAGE_BYTES)}`);
-    console.log(`  approved CDN hosts: ${BIT_ALLOWED_NETWORK_HOSTS.join(', ')}`);
+    console.log(`  allowed external host: ${BIT_ALLOWED_NETWORK_HOSTS.join(', ')}`);
     return;
   }
 

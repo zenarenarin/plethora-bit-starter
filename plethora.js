@@ -373,7 +373,7 @@ async function cmdUpload(args) {
 }
 
 async function cmdCheck(args) {
-  const writeManifest = args.includes('--write-manifest');
+  const writeManifest = args.includes('--write-plethora-json') || args.includes('--write-manifest');
   const targetArg = args.find(arg => !arg.startsWith('--')) || (fs.existsSync('dist/bit.js') ? 'dist/bit.js' : 'src/index.js');
   const absPath = path.resolve(targetArg);
   if (!fs.existsSync(absPath)) throw new Error(`Not found: ${absPath}`);
@@ -382,7 +382,6 @@ async function cmdCheck(args) {
   if (stat.isDirectory()) {
     const result = checkPackageDirectory(absPath, { writeManifest });
     console.log(`OK package directory: ${absPath}`);
-    console.log(`  assets: ${result.assetCount}`);
     console.log(`  extracted size: ${formatBytes(result.extractedBytes)} / ${formatBytes(BIT_MAX_PACKAGE_BYTES)}`);
     console.log(`  canonical package: ${formatBytes(result.packageBytes)} / ${formatBytes(BIT_MAX_PACKAGE_BYTES)}`);
     if (writeManifest) console.log(`  wrote ${result.manifestPath}`);
@@ -392,7 +391,7 @@ async function cmdCheck(args) {
   if (absPath.endsWith('.zip')) {
     assertByteLimit('ZIP file', stat.size);
     console.log(`OK zip: ${formatBytes(stat.size)} / ${formatBytes(BIT_MAX_PACKAGE_BYTES)}`);
-    console.log('The upload function will also validate extracted size, manifest descriptors, and package hash.');
+    console.log('The upload function will also validate extracted size, metadata descriptors, and package hash.');
     return;
   }
 
@@ -411,7 +410,7 @@ async function cmdCheck(args) {
   console.log(`OK source: ${absPath}`);
   console.log(`  permissions: ${manifest.permissions.length ? manifest.permissions.join(', ') : '(none)'}`);
   console.log(`  canonical package: ${formatBytes(packageBytes)} / ${formatBytes(BIT_MAX_PACKAGE_BYTES)}`);
-  console.log(`  CDN allowlist: ${BIT_ALLOWED_NETWORK_HOSTS.join(', ')}`);
+  console.log(`  Plethora library registry hosts: ${BIT_ALLOWED_NETWORK_HOSTS.join(', ')}`);
 }
 
 async function cmdList() {
@@ -465,8 +464,8 @@ Plethora CLI - upload bits from the command line
 Commands:
   plethora login                              Sign in with email + password or email code
   plethora logout                             Clear saved credentials
-  plethora check [file.js|file.zip|dir]        Validate contract, size, permissions, CDN URLs
-    --write-manifest                          For package dirs, write enriched asset descriptors
+  plethora check [file.js|file.zip|dir]        Validate contract, size, permissions, registry URLs
+    --write-plethora-json                     For package dirs, normalize plethora.json
   plethora upload <file.js|file.zip> [flags]  Upload a bit as a draft
     --title "My Bit"                          Required for .zip uploads
     --desc  "A short description"
@@ -476,10 +475,13 @@ Commands:
 
 Contract:
   - package limit: ${formatBytes(BIT_MAX_PACKAGE_BYTES)}
-  - permissions are enforced: audio, camera, haptics, microphone, motion, networkFetch, storage
-  - networkFetch may only reach approved CDN hosts:
+  - permissions are enforced: backgroundMusic, audio, haptics, motion, networkFetch, storage
+  - public bits cannot use packaged assets, camera input, microphone/audio input, or getUserMedia
+  - public bits have no general internet access
+  - public bits may load external libraries only from the Plethora Library Registry:
     ${BIT_ALLOWED_NETWORK_HOSTS.join(', ')}
-  - published packages are immutable by source + manifest + assets + runtime hash
+  - declare library dependencies as exact pins, e.g. dependencies: ["three@0.164.1"]
+  - published packages are immutable by source + plethora.json metadata + resolved registry dependencies + runtime hash
 
 Workflow - single JS file:
   1. npm run build
@@ -489,10 +491,10 @@ Workflow - single JS file:
   5. Open Plethora app -> profile -> Uploads -> tap draft to preview
   6. plethora publish <id>    (or tap Publish in the app)
 
-Workflow - ZIP with assets:
-  1. Create: main.js + manifest.json + assets/
-  2. plethora check ./my-package --write-manifest
-  3. cd my-package && zip ../my-bit.zip main.js manifest.json assets/
+Workflow - ZIP package:
+  1. Create: main.js + plethora.json
+  2. plethora check ./my-package
+  3. cd my-package && zip ../my-bit.zip main.js plethora.json
   4. plethora upload my-bit.zip --title "My Bit"
 `;
 

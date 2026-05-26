@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "runtime": "plethora-bit@1",
+  "entry": "main.js",
+  "title": "Packaged Starter Bit",
+  "description": "A Plethora bit package with separate source and metadata.",
+  "tags": ["creative"],
+  "permissions": [],
+  "dependencies": []
+}

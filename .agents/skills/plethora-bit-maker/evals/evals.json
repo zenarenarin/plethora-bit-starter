@@ -1,0 +1,20 @@
+{
+  "skill_name": "plethora-bit-maker",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "A Plethora bit named Killer Sudoku says it could not start with `Uncaught TypeError: s.setValueAtTime is not a function`. Find and fix the source, then validate it.",
+      "expected_output": "The agent traces the error to Web Audio automation, changes calls to the relevant AudioParam such as `gain.gain`, and reports validation."
+    },
+    {
+      "id": 2,
+      "prompt": "My old hand keypoints Plethora bit uses camera input and a remote library URL. Convert it for the public BitRuntime so it has no camera input, no remote library URL, and still gives an interactive keypoint-like visual.",
+      "expected_output": "The agent removes camera/getUserMedia use, replaces remote loading with inline/procedural behavior or an approved Plethora Library Registry dependency, updates metadata, and validates the bit."
+    },
+    {
+      "id": 3,
+      "prompt": "Create a small new Plethora canvas game as a single JavaScript bit and make sure it follows the runtime contract.",
+      "expected_output": "The agent creates a top-level `window.plethoraBit`, uses ctx canvas and raf APIs, declares matching permissions, calls ready, and runs or explains validation."
+    }
+  ]
+}
