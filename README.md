@@ -1,11 +1,36 @@
 # Plethora Bit Starter
 
+## First 10 Minutes
+
+Run everything from this folder:
+
+```sh
+npm ci
+npm run build
+npm run check
+node plethora.js login
+node plethora.js whoami
+node plethora.js upload dist/bit.js --title "My Bit" --tags art
+```
+
+`npm ci` installs the exact versions pinned in `package-lock.json`. If you are on an older copy of the starter without a lockfile, run `npm install` once first.
+
+Then open Plethora, go to Profile -> Uploads, and tap the draft to preview it. Once it looks right, publish from the app or run:
+
+```sh
+node plethora.js publish <bit-id>
+```
+
+The usual loop is: edit `src/index.js`, run `npm run build`, run `npm run check`, then upload `dist/bit.js`.
+
 Canonical starter files:
 
 - `src/index.js` is the bit you edit.
 - `npm run build` writes `dist/bit.js`.
 - `npm run check` validates the built bit against the current Plethora contract.
 - `node plethora.js login` signs you in for uploads. Enter your password, or leave it blank to receive an email code. If Supabase still sends a magic link, paste the full link at the code prompt. The email-code path is best if your Plethora account was created with Google sign-in.
+- If email-code login says `email rate limit exceeded`, wait a few minutes before requesting another code, or sign in with the account password instead of leaving the password prompt blank.
+- `node plethora.js whoami` confirms which Plethora account and profile the CLI will upload to.
 - `CLAUDE.md` and `BIT_BEST_PRACTICES.md` are the creator/AI guidance.
 - `.agents/skills/plethora-bit-maker/` is a portable Claude/Codex skill for creating, fixing, validating, packaging, uploading, and publishing Plethora bits.
 - `.agents/skills/plethora-bit-maker.skill` is the packaged installable copy of that skill.

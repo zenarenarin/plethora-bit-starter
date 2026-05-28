@@ -52,7 +52,13 @@ async function sbSendEmailCode(email) {
     }),
   });
   const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(data.error_description || data.msg || data.error || JSON.stringify(data));
+  if (!res.ok) {
+    const message = data.error_description || data.msg || data.error || JSON.stringify(data);
+    if (/rate limit/i.test(message)) {
+      throw new Error(`${message}. Too many email-code requests were sent recently. Wait a few minutes, or enter the account password instead of leaving the password prompt blank.`);
+    }
+    throw new Error(message);
+  }
   return data;
 }
 
@@ -90,6 +96,18 @@ async function sbRefresh(refreshToken) {
   return res.json();
 }
 
+async function sbGetUser(accessToken) {
+  const res = await fetch(`${SUPABASE_URL}/auth/v1/user`, {
+    headers: {
+      apikey: ANON_KEY,
+      Authorization: `Bearer ${accessToken}`,
+    },
+  });
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.msg || data.error_description || data.error || JSON.stringify(data));
+  return data;
+}
+
 async function sbSelect(table, filter, accessToken) {
   const params = new URLSearchParams(filter);
   const res = await fetch(`${SUPABASE_URL}/rest/v1/${table}?${params}`, {
@@ -101,6 +119,16 @@ async function sbSelect(table, filter, accessToken) {
   const data = await res.json();
   if (!res.ok) throw new Error(data.message || JSON.stringify(data));
   return data;
+}
+
+async function getMyProfile(userId, accessToken) {
+  if (!userId) return null;
+  const rows = await sbSelect('profiles', {
+    id: `eq.${userId}`,
+    select: 'id,username,display_name',
+    limit: '1',
+  }, accessToken);
+  return rows[0] || null;
 }
 
 function prompt(question, { hidden = false } = {}) {
@@ -147,8 +175,7 @@ function writeSession(result) {
 function requireConfig() {
   const cfg = readConfig();
   if (!cfg) {
-    console.error('Not logged in. Run: plethora login');
-    process.exit(1);
+    throw new Error('Not logged in. Run: plethora login');
   }
   return cfg;
 }
@@ -159,8 +186,8 @@ async function requireFreshConfig() {
 
   const refreshed = await sbRefresh(cfg.refresh_token);
   if (refreshed.error || !refreshed.access_token) {
-    console.error('Saved login expired. Run: plethora login');
-    process.exit(1);
+    const account = cfg.email ? ` for ${cfg.email}` : '';
+    throw new Error(`Saved login expired${account}. Run: plethora login`);
   }
 
   writeSession(refreshed);
@@ -252,19 +279,13 @@ async function cmdLogin() {
   }
 
   if (result.error || !result.access_token) {
-    console.error('Login failed:', result.error_description || result.error || 'unknown error');
-    process.exit(1);
+    throw new Error(`Login failed: ${result.error_description || result.error || 'unknown error'}`);
   }
 
   if (!result.user.email || !result.user.id) {
-    const userRes = await fetch(`${SUPABASE_URL}/auth/v1/user`, {
-      headers: {
-        apikey: ANON_KEY,
-        Authorization: `Bearer ${result.access_token}`,
-      },
-    });
-    const user = await userRes.json();
-    if (userRes.ok) result.user = user;
+    try {
+      result.user = await sbGetUser(result.access_token);
+    } catch {}
   }
 
   writeSession(result);
@@ -279,25 +300,109 @@ async function cmdLogout() {
   console.log('OK logged out');
 }
 
+async function cmdWhoami() {
+  const cfg = await requireFreshConfig();
+  const user = await sbGetUser(cfg.access_token);
+  const userId = user.id || cfg.user_id;
+  const email = user.email || cfg.email || '(email unavailable)';
+
+  let profile = null;
+  let profileError = null;
+  try {
+    profile = await getMyProfile(userId, cfg.access_token);
+  } catch (error) {
+    profileError = error;
+  }
+
+  console.log('OK logged in');
+  console.log(`  email: ${email}`);
+  console.log(`  user id: ${userId || '(unknown)'}`);
+  if (profile?.username) console.log(`  profile: @${profile.username}`);
+  else if (profile) console.log('  profile: found, username not set');
+  else if (profileError) console.log(`  profile: unavailable (${profileError.message || String(profileError)})`);
+  else console.log('  profile: not found');
+}
+
+async function readJsonResponse(res) {
+  const text = await res.text();
+  if (!text) return { data: null, text: '' };
+  try {
+    return { data: JSON.parse(text), text };
+  } catch {
+    return { data: null, text };
+  }
+}
+
+function truncate(value, max = 900) {
+  const text = String(value || '');
+  return text.length > max ? `${text.slice(0, max)}...` : text;
+}
+
+function duplicateTitleGuidance(title) {
+  const suffix = title ? ` Current title: "${title}".` : '';
+  return `A draft/live bit with this title may already exist, possibly under another account. Try a unique title, or run \`plethora whoami\` and upload from the account that owns the existing bit.${suffix}`;
+}
+
+function looksLikeDuplicateTitle(data, message) {
+  const fields = [
+    data?.code,
+    data?.details,
+    data?.hint,
+    message,
+  ].filter(Boolean).join(' ').toLowerCase();
+  return fields.includes('duplicate_title') ||
+    fields.includes('bits_title_unique') ||
+    fields.includes('bits_active_author_title_unique') ||
+    (fields.includes('duplicate key') && fields.includes('title'));
+}
+
+function formatUploadHttpError({ res, data, text, context }) {
+  const serverMessage = data?.error || data?.message || text || `Request failed with ${res.status}`;
+  const action = data?.action || context.action || 'upload';
+  const title = data?.title || context.title;
+  const id = data?.id || context.id;
+  const duplicateTitle = looksLikeDuplicateTitle(data, serverMessage);
+  const hint = data?.hint || (duplicateTitle ? duplicateTitleGuidance(title) : '');
+  const lines = [
+    `Upload request failed (HTTP ${res.status}${res.statusText ? ` ${res.statusText}` : ''})`,
+    `  endpoint: ${context.endpoint || 'upload-bit'}`,
+    `  action: ${action}`,
+  ];
+  if (title) lines.push(`  title: "${title}"`);
+  if (id) lines.push(`  bit id: ${id}`);
+  if (context.filePath) lines.push(`  file: ${context.filePath}`);
+  if (data?.code) lines.push(`  code: ${data.code}`);
+  lines.push(`  server error: ${truncate(serverMessage)}`);
+  if (data?.details) lines.push(`  details: ${truncate(data.details)}`);
+  if (hint) lines.push(`  hint: ${truncate(hint)}`);
+  if (!data && text && text !== serverMessage) lines.push(`  raw response: ${truncate(text)}`);
+  return lines.join('\n');
+}
+
+async function expectUploadResponseOk(res, context) {
+  const { data, text } = await readJsonResponse(res);
+  if (!res.ok || data?.error) {
+    throw new Error(formatUploadHttpError({ res, data, text, context }));
+  }
+  return data;
+}
+
 async function cmdUpload(args) {
   const cfg = await requireFreshConfig();
 
   const { filePath, title, description, tags } = parseUploadArgs(args);
   if (!filePath) {
-    console.error('Usage: plethora upload <file.js|file.zip> [--title "..."] [--desc "..."] [--tags game,design]');
-    process.exit(1);
+    throw new Error('Usage: plethora upload <file.js|file.zip> [--title "..."] [--desc "..."] [--tags game,design]');
   }
 
   const absPath = path.resolve(filePath);
   if (!fs.existsSync(absPath)) {
-    console.error(`File not found: ${absPath}`);
-    process.exit(1);
+    throw new Error(`File not found: ${absPath}`);
   }
 
   if (absPath.endsWith('.zip')) {
     if (!title) {
-      console.error('ZIP uploads require --title "My Bit"');
-      process.exit(1);
+      throw new Error('ZIP uploads require --title "My Bit"');
     }
 
     const zipBytes = fs.readFileSync(absPath);
@@ -329,8 +434,12 @@ async function cmdUpload(args) {
       },
       body,
     });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error || JSON.stringify(data));
+    const data = await expectUploadResponseOk(res, {
+      endpoint: 'upload-bit',
+      action: 'upload_zip',
+      title,
+      filePath: absPath,
+    });
     console.log(`OK ZIP uploaded. bit id: ${data.bit.id}`);
     console.log('Open Plethora -> Profile -> Uploads to preview it.');
     return;
@@ -365,8 +474,12 @@ async function cmdUpload(args) {
       manifest,
     }),
   });
-  const data = await res.json();
-  if (!res.ok) throw new Error(data.error || JSON.stringify(data));
+  const data = await expectUploadResponseOk(res, {
+    endpoint: 'upload-bit',
+    action: 'upload',
+    title: manifest.title,
+    filePath: absPath,
+  });
   const verb = data.action === 'updated' ? 'Draft updated' : 'Draft uploaded';
   console.log(`OK ${verb}. bit id: ${data.bit.id}`);
   console.log('Open Plethora -> Profile -> Uploads to preview it.');
@@ -439,8 +552,7 @@ async function cmdPublish(args) {
 
   const id = args[0];
   if (!id) {
-    console.error('Usage: plethora publish <bit-id>');
-    process.exit(1);
+    throw new Error('Usage: plethora publish <bit-id>');
   }
 
   const res = await fetch(`${SUPABASE_URL}/functions/v1/upload-bit`, {
@@ -451,8 +563,11 @@ async function cmdPublish(args) {
     },
     body: JSON.stringify({ action: 'publish', id }),
   });
-  const data = await res.json();
-  if (!res.ok || data.error) throw new Error(data.error || JSON.stringify(data));
+  await expectUploadResponseOk(res, {
+    endpoint: 'upload-bit',
+    action: 'publish',
+    id,
+  });
   console.log(`OK published bit ${id}`);
 }
 
@@ -463,6 +578,7 @@ Plethora CLI - upload bits from the command line
 
 Commands:
   plethora login                              Sign in with email + password or email code
+  plethora whoami                             Show the saved Plethora account and profile
   plethora logout                             Clear saved credentials
   plethora check [file.js|file.zip|dir]        Validate contract, size, permissions, registry URLs
     --write-plethora-json                     For package dirs, normalize plethora.json
@@ -487,9 +603,10 @@ Workflow - single JS file:
   1. npm run build
   2. plethora check dist/bit.js
   3. plethora login        (press Enter at password prompt to use an email code)
-  4. plethora upload dist/bit.js --title "My Bit" --tags game
-  5. Open Plethora app -> profile -> Uploads -> tap draft to preview
-  6. plethora publish <id>    (or tap Publish in the app)
+  4. plethora whoami       (confirm the account before uploading)
+  5. plethora upload dist/bit.js --title "My Bit" --tags game
+  6. Open Plethora app -> profile -> Uploads -> tap draft to preview
+  7. plethora publish <id>    (or tap Publish in the app)
 
 Workflow - ZIP package:
   1. Create: main.js + plethora.json
@@ -502,6 +619,7 @@ Workflow - ZIP package:
   try {
     if (!cmd || cmd === 'help' || cmd === '--help') console.log(HELP);
     else if (cmd === 'login') await cmdLogin();
+    else if (cmd === 'whoami') await cmdWhoami();
     else if (cmd === 'logout') await cmdLogout();
     else if (cmd === 'check') await cmdCheck(rest);
     else if (cmd === 'upload') await cmdUpload(rest);
@@ -510,10 +628,10 @@ Workflow - ZIP package:
     else {
       console.error(`Unknown command: ${cmd}\n`);
       console.log(HELP);
-      process.exit(1);
+      process.exitCode = 1;
     }
   } catch (error) {
     console.error('Error:', error.message || String(error));
-    process.exit(1);
+    process.exitCode = 1;
   }
 })();

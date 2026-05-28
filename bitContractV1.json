@@ -6,23 +6,324 @@
   "runtimeGlobal": "plethoraBit",
   "legacyRuntimeGlobal": "scrollerApp",
   "networkAllowedHosts": [
-    "ajax.googleapis.com",
-    "code.playcanvas.com",
-    "cdn.jsdelivr.net",
-    "cdn.skypack.dev",
-    "cdnjs.cloudflare.com",
-    "esm.sh",
-    "fonts.googleapis.com",
-    "fonts.gstatic.com",
-    "ga.jspm.io",
-    "jspm.dev",
-    "unpkg.com"
+    "libs.plethora.studio"
   ],
+  "libraryRegistry": {
+    "host": "libs.plethora.studio",
+    "baseUrl": "https://libs.plethora.studio",
+    "libraries": [
+      {
+        "name": "three",
+        "version": "0.164.1",
+        "kind": "module",
+        "url": "https://libs.plethora.studio/three/0.164.1/three.module.js",
+        "sha256": "sha256:a97ec6852978949b7941c070b81292b842473a37549222353fa0a70c18d7285a",
+        "size": 1274691,
+        "mime": "text/javascript"
+      },
+      {
+        "name": "three-global",
+        "version": "0.134.0",
+        "kind": "script",
+        "url": "https://libs.plethora.studio/three-global/0.134.0/three.min.js",
+        "sha256": "sha256:74782bdbcf6518f7745ed77035968fcae95ed4ab5c9a0f90cf646a69c20785ec",
+        "size": 615601,
+        "mime": "text/javascript"
+      },
+      {
+        "name": "three-global",
+        "version": "0.128.0",
+        "kind": "script",
+        "url": "https://libs.plethora.studio/three-global/0.128.0/three.min.js",
+        "sha256": "sha256:9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2",
+        "size": 603445,
+        "mime": "text/javascript"
+      },
+      {
+        "name": "playcanvas",
+        "version": "1.74.0",
+        "kind": "script",
+        "url": "https://libs.plethora.studio/playcanvas/1.74.0/playcanvas.min.js",
+        "sha256": "sha256:bda3d74fa8f9c9ef3811f2480ce6ce94e47c4945a3737094e6f88f0c006d04ad",
+        "size": 1744902,
+        "mime": "text/javascript"
+      },
+      {
+        "name": "mediapipe-hands",
+        "version": "0.4.1675469240",
+        "kind": "script",
+        "url": "https://libs.plethora.studio/mediapipe-hands/0.4.1675469240/hands.js",
+        "sha256": "sha256:a68b21c9553d614384f7f459622e46e02e3c9cfdf7392915a2fa1d615e338473",
+        "size": 45581,
+        "mime": "text/javascript"
+      },
+      {
+        "name": "html2canvas",
+        "version": "1.4.1",
+        "kind": "script",
+        "url": "https://libs.plethora.studio/html2canvas/1.4.1/html2canvas.min.js",
+        "sha256": "sha256:e87e550794322e574a1fda0c1549a3c70dae5a93d9113417a429016838eab8cb",
+        "size": 198689,
+        "mime": "text/javascript"
+      },
+      {
+        "name": "ammo.js",
+        "version": "0.0.10",
+        "kind": "script",
+        "url": "https://libs.plethora.studio/ammo.js/0.0.10/ammo.js",
+        "sha256": "sha256:996e467b8737153d360de7bc3f7b9b737da20cb30b3bf64b304eef40939cced1",
+        "size": 1561971,
+        "mime": "text/javascript"
+      },
+      {
+        "name": "d3",
+        "version": "7.9.0",
+        "kind": "script",
+        "url": "https://libs.plethora.studio/d3/7.9.0/d3.min.js",
+        "sha256": "sha256:f2094bbf6141b359722c4fe454eb6c4b0f0e42cc10cc7af921fc158fceb86539",
+        "size": 279706,
+        "mime": "text/javascript"
+      },
+      {
+        "name": "vfx-js-core",
+        "version": "0.11.1",
+        "kind": "module",
+        "url": "https://libs.plethora.studio/vfx-js-core/0.11.1/core.bundle.mjs",
+        "sha256": "sha256:5aed0cd8970a984974df522848d2546910884aca00c98df6418a97385024ee1d",
+        "size": 548982,
+        "mime": "text/javascript"
+      },
+      {
+        "name": "animejs",
+        "version": "3.2.1",
+        "kind": "script",
+        "url": "https://libs.plethora.studio/animejs/3.2.1/anime.min.js",
+        "sha256": "sha256:5cbda29ea5096ac9404c59c77493a2f467d0eb4a27f16c750b61fc0d888dd716",
+        "size": 17741,
+        "mime": "text/javascript"
+      },
+      {
+        "name": "p5",
+        "version": "2.2.3",
+        "kind": "script",
+        "url": "https://libs.plethora.studio/p5/2.2.3/p5.min.js",
+        "sha256": "sha256:8434726acc5bbe1dfb9a542b9e22cd8eed41d3a488bacf6f5236e301585f1db2",
+        "size": 962568,
+        "mime": "text/javascript"
+      },
+      {
+        "name": "pixi.js",
+        "version": "8.18.1",
+        "kind": "script",
+        "url": "https://libs.plethora.studio/pixi.js/8.18.1/pixi.min.js",
+        "sha256": "sha256:abeeec74acab20e84c74d05d89e13965b9f3152ca958864cf49e5de5de6dd516",
+        "size": 796424,
+        "mime": "text/javascript"
+      },
+      {
+        "name": "paper",
+        "version": "0.12.18",
+        "kind": "script",
+        "url": "https://libs.plethora.studio/paper/0.12.18/paper-full.min.js",
+        "sha256": "sha256:b2a2dee63f6ab93d7ec4c50c51c894f14516cf9060b3ace0f07d6cc23584fdac",
+        "size": 239577,
+        "mime": "text/javascript"
+      },
+      {
+        "name": "regl",
+        "version": "2.1.1",
+        "kind": "script",
+        "url": "https://libs.plethora.studio/regl/2.1.1/regl.min.js",
+        "sha256": "sha256:6d14aa47e560de0d0f0d37ec7b4868274245125a6de4022010e9c0fdcc5a4b62",
+        "size": 86652,
+        "mime": "text/javascript"
+      },
+      {
+        "name": "ogl",
+        "version": "1.0.11",
+        "kind": "module",
+        "url": "https://libs.plethora.studio/ogl/1.0.11/ogl.bundle.mjs",
+        "sha256": "sha256:f074a6b3895d15c21b2975ec29f31bc5082845aaf0c61ba038389ee07c1a97e9",
+        "size": 132715,
+        "mime": "text/javascript"
+      },
+      {
+        "name": "two.js",
+        "version": "0.8.23",
+        "kind": "script",
+        "url": "https://libs.plethora.studio/two.js/0.8.23/two.min.js",
+        "sha256": "sha256:4f2089f6129abe838a775892e2a7115f227f821c667acebf7cebc785d980af1b",
+        "size": 203663,
+        "mime": "text/javascript"
+      },
+      {
+        "name": "pts",
+        "version": "0.12.9",
+        "kind": "script",
+        "url": "https://libs.plethora.studio/pts/0.12.9/pts.min.js",
+        "sha256": "sha256:601f867af8e638dd4c2515368714cb77e98639bc2727103ed9ccf0efa61676e0",
+        "size": 110735,
+        "mime": "text/javascript"
+      },
+      {
+        "name": "twgl.js",
+        "version": "7.0.0",
+        "kind": "script",
+        "url": "https://libs.plethora.studio/twgl.js/7.0.0/twgl-full.min.js",
+        "sha256": "sha256:948c999bc55cfebc7afa8ab8a716807b9381341d71226da2d50c82c370337af6",
+        "size": 106052,
+        "mime": "text/javascript"
+      },
+      {
+        "name": "zdog",
+        "version": "1.1.3",
+        "kind": "script",
+        "url": "https://libs.plethora.studio/zdog/1.1.3/zdog.dist.min.js",
+        "sha256": "sha256:2baede641561fa7f00490809a3357ce66a70a47c4c46385b078b8e10027c14f0",
+        "size": 29737,
+        "mime": "text/javascript"
+      },
+      {
+        "name": "oimo",
+        "version": "1.0.9",
+        "kind": "script",
+        "url": "https://libs.plethora.studio/oimo/1.0.9/oimo.min.js",
+        "sha256": "sha256:eac66b9ef13439ae33d63afd5a2d4e386b88217b396d05e68c4283934fed4396",
+        "size": 156651,
+        "mime": "text/javascript"
+      },
+      {
+        "name": "phaser",
+        "version": "4.1.0",
+        "kind": "script",
+        "url": "https://libs.plethora.studio/phaser/4.1.0/phaser.min.js",
+        "sha256": "sha256:8634d4b539506bcffba0e4f551b19d0e2b57a0e5ca4a3f215af9b59b9c58319e",
+        "size": 1351849,
+        "mime": "text/javascript"
+      },
+      {
+        "name": "fabric",
+        "version": "7.3.1",
+        "kind": "script",
+        "url": "https://libs.plethora.studio/fabric/7.3.1/index.min.js",
+        "sha256": "sha256:fd2ef30a5b5fa361bc00d4ee56dd57afc4b07f640eeea6764a99123f984be805",
+        "size": 298256,
+        "mime": "text/javascript"
+      },
+      {
+        "name": "makerjs",
+        "version": "0.19.2",
+        "kind": "script",
+        "url": "https://libs.plethora.studio/makerjs/0.19.2/browser.maker.js",
+        "sha256": "sha256:28f3314a6d2859ac5db80a50d6c35a2481df0a1078d830cda13a3d543955bb8d",
+        "size": 470075,
+        "mime": "text/javascript"
+      },
+      {
+        "name": "sketch-js",
+        "version": "1.1.3",
+        "kind": "script",
+        "url": "https://libs.plethora.studio/sketch-js/1.1.3/sketch.min.js",
+        "sha256": "sha256:391c483e945a66bdc39719c7c9611924e4647a52397bd08b80bc81604f4095f0",
+        "size": 4788,
+        "mime": "text/javascript"
+      },
+      {
+        "name": "picogl",
+        "version": "0.17.9",
+        "kind": "script",
+        "url": "https://libs.plethora.studio/picogl/0.17.9/picogl.min.js",
+        "sha256": "sha256:e974d598d62319b9bece472a3dfcc99130ce5bef6792bf791b92a6ceaaf6d017",
+        "size": 67825,
+        "mime": "text/javascript"
+      },
+      {
+        "name": "babylonjs",
+        "version": "9.7.0",
+        "kind": "script",
+        "url": "https://libs.plethora.studio/babylonjs/9.7.0/babylon.js",
+        "sha256": "sha256:a3767fa4c94dab8a15bf2b0f5119b7ef917dffcd6e1274cec3f9646ce0e5b6fa",
+        "size": 8279594,
+        "mime": "text/javascript"
+      },
+      {
+        "name": "css-doodle",
+        "version": "0.51.0",
+        "kind": "script",
+        "url": "https://libs.plethora.studio/css-doodle/0.51.0/css-doodle.min.js",
+        "sha256": "sha256:47dbd5196ef91f44372056a72d3d6f59512f597f46cd98555146df8eb1463e48",
+        "size": 101864,
+        "mime": "text/javascript"
+      },
+      {
+        "name": "hydra-synth",
+        "version": "1.4.0",
+        "kind": "script",
+        "url": "https://libs.plethora.studio/hydra-synth/1.4.0/hydra-synth.js",
+        "sha256": "sha256:b4881aa9dfbd990a9e37fe6766581816fc273cdd42471e13bf6e79b705a5a7a1",
+        "size": 208483,
+        "mime": "text/javascript"
+      },
+      {
+        "name": "@jscad/modeling",
+        "version": "2.13.0",
+        "kind": "module",
+        "url": "https://libs.plethora.studio/@jscad/modeling/2.13.0/modeling.bundle.mjs",
+        "sha256": "sha256:dcec58a9397e6a2683ef11fec763ef89ee4a0226bddf46e1cd8dfd4191aa9b41",
+        "size": 171349,
+        "mime": "text/javascript"
+      },
+      {
+        "name": "@luma.gl/core",
+        "version": "9.3.3",
+        "kind": "module",
+        "url": "https://libs.plethora.studio/@luma.gl/core/9.3.3/core.bundle.mjs",
+        "sha256": "sha256:a21f3b137d22c0a3c61ef8868d029749e02ad30010ad5054aa207ab6eb185ec7",
+        "size": 90932,
+        "mime": "text/javascript"
+      },
+      {
+        "name": "@theatre/core",
+        "version": "0.7.2",
+        "kind": "module",
+        "url": "https://libs.plethora.studio/@theatre/core/0.7.2/core.bundle.mjs",
+        "sha256": "sha256:f93b84841c117ee51009cfd7a382b1f2cd7d5308bc45ee5c9715c6459449ea39",
+        "size": 106885,
+        "mime": "text/javascript"
+      },
+      {
+        "name": "canvas-sketch",
+        "version": "0.7.7",
+        "kind": "module",
+        "url": "https://libs.plethora.studio/canvas-sketch/0.7.7/canvas-sketch.bundle.mjs",
+        "sha256": "sha256:963b456102a464995f502ccf9ae732ea6386cfd1ec091b71d2a85e1faa0a6ee6",
+        "size": 34441,
+        "mime": "text/javascript"
+      },
+      {
+        "name": "@thi.ng/geom",
+        "version": "8.3.30",
+        "kind": "module",
+        "url": "https://libs.plethora.studio/@thi.ng/geom/8.3.30/geom.bundle.mjs",
+        "sha256": "sha256:e8c05cf0703df9870951bcec877550ab833c0cca84b5b78e7fbf127fa1887473",
+        "size": 136383,
+        "mime": "text/javascript"
+      },
+      {
+        "name": "shader-park-core",
+        "version": "0.2.8",
+        "kind": "module",
+        "url": "https://libs.plethora.studio/shader-park-core/0.2.8/core.bundle.mjs",
+        "sha256": "sha256:c55ba5b29a6cb3eb9bb42c65693aaa1511456c0ef419e69176efb4bddedcf5cc",
+        "size": 1280068,
+        "mime": "text/javascript"
+      }
+    ]
+  },
   "permissions": [
     "audio",
-    "camera",
+    "backgroundMusic",
     "haptics",
-    "microphone",
     "motion",
     "networkFetch",
     "storage"
@@ -31,11 +332,13 @@
     "assetHash": "^sha256:[a-f0-9]{64}$",
     "assetRole": "^[a-z0-9-]{1,32}$",
     "mime": "^[a-z0-9][a-z0-9.+-]*/[a-z0-9][a-z0-9.+-]*$",
+    "dependencyName": "^(?:@?[a-z0-9][a-z0-9._-]{0,63})(?:/[a-z0-9][a-z0-9._-]{0,63})?$",
+    "dependencyVersion": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:[-+][0-9A-Za-z.-]+)?$",
     "tag": "^[a-z0-9-]{1,32}$"
   },
   "limits": {
     "maxTags": 12,
-    "maxAssets": 128,
+    "maxAssets": 0,
     "maxPackageBytes": 2097152,
     "maxEntryLength": 160,
     "maxAssetPathLength": 240
@@ -48,13 +351,179 @@
     "description",
     "tags",
     "permissions",
-    "assets"
+    "dependencies",
+    "externalDependencies"
   ],
-  "assetFields": [
-    "path",
-    "mime",
-    "size",
+  "dependencyFields": [
+    "name",
+    "version",
+    "url",
     "sha256",
-    "role"
-  ]
+    "size",
+    "mime",
+    "kind"
+  ],
+  "assetFields": [],
+  "fontRegistry": {
+    "host": "libs.plethora.studio",
+    "baseUrl": "https://libs.plethora.studio",
+    "fonts": [
+      {
+        "name": "cormorant-garamond",
+        "family": "Cormorant Garamond",
+        "version": "1.0.0",
+        "kind": "font",
+        "style": "italic",
+        "weight": "300",
+        "url": "https://libs.plethora.studio/fonts/cormorant-garamond/1.0.0/300-italic.ttf",
+        "sha256": "sha256:b13a316f34ce9c69f634b729bc733ab21512e823e6f801f1e427ac4be7364979",
+        "size": 292904,
+        "mime": "font/ttf"
+      },
+      {
+        "name": "cormorant-garamond",
+        "family": "Cormorant Garamond",
+        "version": "1.0.0",
+        "kind": "font",
+        "style": "normal",
+        "weight": "300",
+        "url": "https://libs.plethora.studio/fonts/cormorant-garamond/1.0.0/300.ttf",
+        "sha256": "sha256:63e313fb9c65b6b2e177222010bbea911bfc5c79bee0fb69f8246fcc4e08c93a",
+        "size": 289788,
+        "mime": "font/ttf"
+      },
+      {
+        "name": "inter",
+        "family": "Inter",
+        "version": "1.0.0",
+        "kind": "font",
+        "style": "normal",
+        "weight": "400",
+        "url": "https://libs.plethora.studio/fonts/inter/1.0.0/400.ttf",
+        "sha256": "sha256:1b08e7fc267a5c7e1d614100f604b83e7e8a0be241f0f288faa2b3ac93a683ba",
+        "size": 324820,
+        "mime": "font/ttf"
+      },
+      {
+        "name": "inter",
+        "family": "Inter",
+        "version": "1.0.0",
+        "kind": "font",
+        "style": "normal",
+        "weight": "600",
+        "url": "https://libs.plethora.studio/fonts/inter/1.0.0/600.ttf",
+        "sha256": "sha256:e7a1aaf7eda9f2fad4131725fa556265ec75ca7b2d756260173a040363e8d4f7",
+        "size": 326048,
+        "mime": "font/ttf"
+      },
+      {
+        "name": "inter",
+        "family": "Inter",
+        "version": "1.0.0",
+        "kind": "font",
+        "style": "normal",
+        "weight": "700",
+        "url": "https://libs.plethora.studio/fonts/inter/1.0.0/700.ttf",
+        "sha256": "sha256:b37284b5701b6b168dfc770aa1a4ac492106422fd3ba76bc7641e37434e8019c",
+        "size": 326468,
+        "mime": "font/ttf"
+      },
+      {
+        "name": "nunito-sans",
+        "family": "Nunito Sans",
+        "version": "1.0.0",
+        "kind": "font",
+        "style": "normal",
+        "weight": "400",
+        "url": "https://libs.plethora.studio/fonts/nunito-sans/1.0.0/400.ttf",
+        "sha256": "sha256:a699fa825cd47524461c459a54fe3cd51eb13e1e76ba238fe6ea86932979a808",
+        "size": 106700,
+        "mime": "font/ttf"
+      },
+      {
+        "name": "nunito-sans",
+        "family": "Nunito Sans",
+        "version": "1.0.0",
+        "kind": "font",
+        "style": "normal",
+        "weight": "700",
+        "url": "https://libs.plethora.studio/fonts/nunito-sans/1.0.0/700.ttf",
+        "sha256": "sha256:ec2336c2beb651fb7f9fb968ef4e5b69e91af624c240331a239d3aefd6e41ef0",
+        "size": 106792,
+        "mime": "font/ttf"
+      },
+      {
+        "name": "space-mono",
+        "family": "Space Mono",
+        "version": "1.0.0",
+        "kind": "font",
+        "style": "normal",
+        "weight": "400",
+        "url": "https://libs.plethora.studio/fonts/space-mono/1.0.0/400.ttf",
+        "sha256": "sha256:829aad32ab9525358de2a7ebc718d05a6b335e67421aad5e1e09cd1fa796af4e",
+        "size": 81124,
+        "mime": "font/ttf"
+      },
+      {
+        "name": "space-mono",
+        "family": "Space Mono",
+        "version": "1.0.0",
+        "kind": "font",
+        "style": "normal",
+        "weight": "700",
+        "url": "https://libs.plethora.studio/fonts/space-mono/1.0.0/700.ttf",
+        "sha256": "sha256:5be2b984cdb8befc8ad1871d10f1aa8337f7d2bae3c6bf0ce720d0745ac1a8ec",
+        "size": 79904,
+        "mime": "font/ttf"
+      },
+      {
+        "name": "press-start-2p",
+        "family": "Press Start 2P",
+        "version": "1.0.0",
+        "kind": "font",
+        "style": "normal",
+        "weight": "400",
+        "url": "https://libs.plethora.studio/fonts/press-start-2p/1.0.0/400.ttf",
+        "sha256": "sha256:7b939b816f8ce185dd8c2c59e85fb05d3dcd5cde0c0b0de4a1651cb5af9c2c2b",
+        "size": 115280,
+        "mime": "font/ttf"
+      },
+      {
+        "name": "bebas-neue",
+        "family": "Bebas Neue",
+        "version": "1.0.0",
+        "kind": "font",
+        "style": "normal",
+        "weight": "400",
+        "url": "https://libs.plethora.studio/fonts/bebas-neue/1.0.0/400.ttf",
+        "sha256": "sha256:939fea723dad24504f40faadc34eeffadfbbee558754f70c3c736e13786b0ab6",
+        "size": 56136,
+        "mime": "font/ttf"
+      },
+      {
+        "name": "dm-serif-display",
+        "family": "DM Serif Display",
+        "version": "1.0.0",
+        "kind": "font",
+        "style": "italic",
+        "weight": "400",
+        "url": "https://libs.plethora.studio/fonts/dm-serif-display/1.0.0/400-italic.ttf",
+        "sha256": "sha256:0ab2fcacedaafc0a7536453d4a763f131ba83a636706d3ec2d685cf04478a920",
+        "size": 68312,
+        "mime": "font/ttf"
+      },
+      {
+        "name": "dm-serif-display",
+        "family": "DM Serif Display",
+        "version": "1.0.0",
+        "kind": "font",
+        "style": "normal",
+        "weight": "400",
+        "url": "https://libs.plethora.studio/fonts/dm-serif-display/1.0.0/400.ttf",
+        "sha256": "sha256:c03775f8cc3db88cfea259b231abe13f94e6a3d3cb01c09477a2e42a1f5919e1",
+        "size": 70348,
+        "mime": "font/ttf"
+      }
+    ]
+  }
 }

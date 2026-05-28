@@ -1,0 +1,962 @@
+{
+  "D:\\plethora-bit-starter\\build.js": {
+    "mtime": 1779941531.574252,
+    "hash": "1f474b09e26fb61655d7090dc54afe3a"
+  },
+  "D:\\plethora-bit-starter\\gen-futoshiki-suguru.js": {
+    "mtime": 1779929434.2693975,
+    "hash": "32310453efbeeae201b7298c9b12466e"
+  },
+  "D:\\plethora-bit-starter\\gen.py": {
+    "mtime": 1779929434.2693975,
+    "hash": "fa406ca8e8e4213f76aad881d9166a16"
+  },
+  "D:\\plethora-bit-starter\\gen_coloring_bits.py": {
+    "mtime": 1779929434.2703967,
+    "hash": "52c10c64ec36ec3ec49ece8128087d7b"
+  },
+  "D:\\plethora-bit-starter\\plethora.js": {
+    "mtime": 1779944085.405606,
+    "hash": "5dc8c4dd9056056779516f3b711f4ccd"
+  },
+  "D:\\plethora-bit-starter\\solve-suguru.js": {
+    "mtime": 1779929434.482581,
+    "hash": "4067e387f9f6637ed3b13298acd084bd"
+  },
+  "D:\\plethora-bit-starter\\verify-puzzles.js": {
+    "mtime": 1779929434.4935713,
+    "hash": "edb84e8850d52ff53ab93c27163e52a6"
+  },
+  "D:\\plethora-bit-starter\\animation_bits\\last_sunset.js": {
+    "mtime": 1779929434.152634,
+    "hash": "96ce401788b50657c6ac0957f2028c6e"
+  },
+  "D:\\plethora-bit-starter\\animation_bits\\lonely_astronaut.js": {
+    "mtime": 1779929434.1538417,
+    "hash": "4068322fa7ff78ffdc593dcb48fc6685"
+  },
+  "D:\\plethora-bit-starter\\animation_bits\\rain_window.js": {
+    "mtime": 1779929434.1538417,
+    "hash": "ee32eefcb6fdd9841c28d892b3f5dec3"
+  },
+  "D:\\plethora-bit-starter\\animation_bits\\seed.js": {
+    "mtime": 1779929434.1548507,
+    "hash": "bcaa19829900f412b20381c9db4adf71"
+  },
+  "D:\\plethora-bit-starter\\animation_bits\\the_letter.js": {
+    "mtime": 1779929434.15585,
+    "hash": "364c91de2cbafaed5afa19634fcd2e30"
+  },
+  "D:\\plethora-bit-starter\\arcade-bits\\1943.js": {
+    "mtime": 1779929434.1571913,
+    "hash": "8d094d6cb1b59d8375420381586840fe"
+  },
+  "D:\\plethora-bit-starter\\arcade-bits\\arkanoid.js": {
+    "mtime": 1779929434.1571913,
+    "hash": "8b74af162fad5e46e2d24f7287464fd4"
+  },
+  "D:\\plethora-bit-starter\\arcade-bits\\asteroids.js": {
+    "mtime": 1779929434.1581998,
+    "hash": "216a98e083a77ac050133c9b570c3039"
+  },
+  "D:\\plethora-bit-starter\\arcade-bits\\berzerk.js": {
+    "mtime": 1779929434.1581998,
+    "hash": "02e103c59ba051311a562fb7b8f3f26f"
+  },
+  "D:\\plethora-bit-starter\\arcade-bits\\breakout.js": {
+    "mtime": 1779929434.1591988,
+    "hash": "07a741b2099b63f99dba4ef1c56a93d8"
+  },
+  "D:\\plethora-bit-starter\\arcade-bits\\burger-time.js": {
+    "mtime": 1779929434.1591988,
+    "hash": "2ccd5af57ec8b8d840963c05e699dac3"
+  },
+  "D:\\plethora-bit-starter\\arcade-bits\\centipede.js": {
+    "mtime": 1779929434.1612048,
+    "hash": "01aa912e6c1df8631d98180f954a4d68"
+  },
+  "D:\\plethora-bit-starter\\arcade-bits\\contra.js": {
+    "mtime": 1779929434.1612048,
+    "hash": "c737aafa65a1a4c35f5437bcdf12c1ff"
+  },
+  "D:\\plethora-bit-starter\\arcade-bits\\defender.js": {
+    "mtime": 1779929434.1632066,
+    "hash": "215588d691b7d54266858f9d5256d177"
+  },
+  "D:\\plethora-bit-starter\\arcade-bits\\dig-dug.js": {
+    "mtime": 1779929434.1642082,
+    "hash": "95c60830e35ee49ac2b2d79704de06e1"
+  },
+  "D:\\plethora-bit-starter\\arcade-bits\\donkey-kong.js": {
+    "mtime": 1779929434.1642082,
+    "hash": "95d59bcef96efe4ca0a1322e733d2f94"
+  },
+  "D:\\plethora-bit-starter\\arcade-bits\\double-dragon.js": {
+    "mtime": 1779929434.165207,
+    "hash": "eaf55bf0a4ff220921a47de11599dca9"
+  },
+  "D:\\plethora-bit-starter\\arcade-bits\\dragons-lair.js": {
+    "mtime": 1779929434.1662102,
+    "hash": "4a12c9c152e5b6b0115b0b2f4ecd25a7"
+  },
+  "D:\\plethora-bit-starter\\arcade-bits\\final-fight.js": {
+    "mtime": 1779929434.1662102,
+    "hash": "0b2f34608c656ebf06a90e23fdfb4032"
+  },
+  "D:\\plethora-bit-starter\\arcade-bits\\frogger.js": {
+    "mtime": 1779929434.1672056,
+    "hash": "a8856980e1388410a6e18fe27f65ed6c"
+  },
+  "D:\\plethora-bit-starter\\arcade-bits\\galaga.js": {
+    "mtime": 1779929434.1682093,
+    "hash": "bcdab459b50ea8eb8b6256e83962f8ee"
+  },
+  "D:\\plethora-bit-starter\\arcade-bits\\gauntlet.js": {
+    "mtime": 1779929434.1692061,
+    "hash": "631fc2d81c18e6a57724badf574a8ec7"
+  },
+  "D:\\plethora-bit-starter\\arcade-bits\\ghosts-n-goblins.js": {
+    "mtime": 1779929434.1692061,
+    "hash": "5e399f5ecf98d08d7578f8fea039a55a"
+  },
+  "D:\\plethora-bit-starter\\arcade-bits\\golden-axe.js": {
+    "mtime": 1779929434.1702085,
+    "hash": "a282b83718b4ac407c1c5076d781bc18"
+  },
+  "D:\\plethora-bit-starter\\arcade-bits\\gradius.js": {
+    "mtime": 1779929434.1702085,
+    "hash": "9b849df2b75a27561f39a81170031079"
+  },
+  "D:\\plethora-bit-starter\\arcade-bits\\gyruss.js": {
+    "mtime": 1779929434.171206,
+    "hash": "0556cb88b09dae366a133645312bbd1e"
+  },
+  "D:\\plethora-bit-starter\\arcade-bits\\joust.js": {
+    "mtime": 1779929434.1722088,
+    "hash": "82c14c335328a3f5814de3076e16c35b"
+  },
+  "D:\\plethora-bit-starter\\arcade-bits\\marble-madness.js": {
+    "mtime": 1779929434.1732078,
+    "hash": "1f32d187f4893d14a4b50901e43a8d7d"
+  },
+  "D:\\plethora-bit-starter\\arcade-bits\\mario-bros.js": {
+    "mtime": 1779929434.1742074,
+    "hash": "5526639457e184c07b91580f1988e47b"
+  },
+  "D:\\plethora-bit-starter\\arcade-bits\\missile-command.js": {
+    "mtime": 1779929434.1742074,
+    "hash": "5e884f321075b81092e5e041d078b39a"
+  },
+  "D:\\plethora-bit-starter\\arcade-bits\\moon-cresta.js": {
+    "mtime": 1779929434.1752994,
+    "hash": "6bd00d253e80a6e3926eb40432334c8b"
+  },
+  "D:\\plethora-bit-starter\\arcade-bits\\moon-patrol.js": {
+    "mtime": 1779929434.1763027,
+    "hash": "b5ae934c44e62b37d52a96862f6cf72d"
+  },
+  "D:\\plethora-bit-starter\\arcade-bits\\ms-pacman.js": {
+    "mtime": 1779929434.1773038,
+    "hash": "72e3b3db03021a37a19ac2dac69ea814"
+  },
+  "D:\\plethora-bit-starter\\arcade-bits\\operation-wolf.js": {
+    "mtime": 1779929434.1773038,
+    "hash": "17d2f82be5b722adb95eb045fbe3bc48"
+  },
+  "D:\\plethora-bit-starter\\arcade-bits\\outrun.js": {
+    "mtime": 1779929434.1773038,
+    "hash": "7826a66ca0603d49877457642d7d2959"
+  },
+  "D:\\plethora-bit-starter\\arcade-bits\\pacman.js": {
+    "mtime": 1779929434.1773038,
+    "hash": "b0ca85651336c1453c8562b61d0a406a"
+  },
+  "D:\\plethora-bit-starter\\arcade-bits\\paperboy.js": {
+    "mtime": 1779929434.1788132,
+    "hash": "6c4a7994f79e2fd9aae2bdb5cb9a9474"
+  },
+  "D:\\plethora-bit-starter\\arcade-bits\\pole-position.js": {
+    "mtime": 1779929434.179836,
+    "hash": "0b94cf08ec43a657ef23cadf14c0ffbb"
+  },
+  "D:\\plethora-bit-starter\\arcade-bits\\qbert.js": {
+    "mtime": 1779929434.1811166,
+    "hash": "95ea079e820a5602251bdd8ea1729fed"
+  },
+  "D:\\plethora-bit-starter\\arcade-bits\\qix.js": {
+    "mtime": 1779929434.1811166,
+    "hash": "8d1219f81a7a9249cfa4d3ae85a0ca2b"
+  },
+  "D:\\plethora-bit-starter\\arcade-bits\\r-type.js": {
+    "mtime": 1779929434.1821244,
+    "hash": "57245e6f931dfa9a5c46e4900a3acb19"
+  },
+  "D:\\plethora-bit-starter\\arcade-bits\\rampage.js": {
+    "mtime": 1779929434.1831234,
+    "hash": "b28033afd7187f30c50cecc3d7032729"
+  },
+  "D:\\plethora-bit-starter\\arcade-bits\\rastan.js": {
+    "mtime": 1779929434.1831234,
+    "hash": "334b1d57740f17eb755cdf14bf4a1018"
+  },
+  "D:\\plethora-bit-starter\\arcade-bits\\robotron.js": {
+    "mtime": 1779929434.1856396,
+    "hash": "098fe674a3691f0abe7d778d10c780f5"
+  },
+  "D:\\plethora-bit-starter\\arcade-bits\\rolling-thunder.js": {
+    "mtime": 1779929434.1856396,
+    "hash": "bcba081782fa8072d2ee6cf5b60994a2"
+  },
+  "D:\\plethora-bit-starter\\arcade-bits\\shinobi.js": {
+    "mtime": 1779929434.18715,
+    "hash": "d80b1eac644a719f0ee0959d9245daa4"
+  },
+  "D:\\plethora-bit-starter\\arcade-bits\\sinistar.js": {
+    "mtime": 1779929434.18715,
+    "hash": "e787f1709c337580d23076fcd402120f"
+  },
+  "D:\\plethora-bit-starter\\arcade-bits\\spy-hunter.js": {
+    "mtime": 1779929434.18816,
+    "hash": "d44424850301a6dd7fb3b8fb89e8ccb7"
+  },
+  "D:\\plethora-bit-starter\\arcade-bits\\star-wars.js": {
+    "mtime": 1779929434.18816,
+    "hash": "74372f701a0402fc692c1ec89685d1b7"
+  },
+  "D:\\plethora-bit-starter\\arcade-bits\\tapper.js": {
+    "mtime": 1779929434.1891627,
+    "hash": "875dc9486d65b94663545fbd790d49e0"
+  },
+  "D:\\plethora-bit-starter\\arcade-bits\\tempest.js": {
+    "mtime": 1779929434.1901622,
+    "hash": "f3eb44475b074d08bf1de914e6b482a5"
+  },
+  "D:\\plethora-bit-starter\\arcade-bits\\tetris.js": {
+    "mtime": 1779929434.1901622,
+    "hash": "98e92c43ba44cbe94286295fe1b0061c"
+  },
+  "D:\\plethora-bit-starter\\arcade-bits\\time-pilot.js": {
+    "mtime": 1779929434.191163,
+    "hash": "6234d15d82431800ff04b9224204cd1a"
+  },
+  "D:\\plethora-bit-starter\\arcade-bits\\tmnt.js": {
+    "mtime": 1779929434.1921642,
+    "hash": "8bed3cb31805a2aa5e689e801e50005b"
+  },
+  "D:\\plethora-bit-starter\\arcade-bits\\track-and-field.js": {
+    "mtime": 1779929434.1921642,
+    "hash": "120cab54aaa0889857f287263ad0d7e4"
+  },
+  "D:\\plethora-bit-starter\\arcade-bits\\tron.js": {
+    "mtime": 1779929434.193163,
+    "hash": "96a1b263ddce61e4ad6bea105132bba7"
+  },
+  "D:\\plethora-bit-starter\\arcade-bits\\xevious.js": {
+    "mtime": 1779929434.194161,
+    "hash": "9bea5b442d144a8f6671f3ba11503aa9"
+  },
+  "D:\\plethora-bit-starter\\arcade-bits\\zaxxon.js": {
+    "mtime": 1779929434.194161,
+    "hash": "86fa8a9191ad6dd827ba1a8d39e0cf88"
+  },
+  "D:\\plethora-bit-starter\\ascii-art\\ascii_braille.js": {
+    "mtime": 1779929434.1954145,
+    "hash": "89c6692fbc90c30bc5fd0c6806fa2f17"
+  },
+  "D:\\plethora-bit-starter\\ascii-art\\ascii_you.js": {
+    "mtime": 1779929434.1964228,
+    "hash": "eb62048fc39f3d23143d6fc3aa8069df"
+  },
+  "D:\\plethora-bit-starter\\creative-bits\\bubble_harp.js": {
+    "mtime": 1779929434.2179778,
+    "hash": "9f870f6a14cd435cb7e397418597aeb5"
+  },
+  "D:\\plethora-bit-starter\\creative-bits\\flow.js": {
+    "mtime": 1779929434.218985,
+    "hash": "a1bd4f7b3aa0047bd5e2eb61e3e85b1b"
+  },
+  "D:\\plethora-bit-starter\\creative-bits\\fractal-cartoon.js": {
+    "mtime": 1779929434.218985,
+    "hash": "12908f5f1673101f095eb5d346b68411"
+  },
+  "D:\\plethora-bit-starter\\creative-bits\\hand_keypoints.js": {
+    "mtime": 1779929434.2199764,
+    "hash": "80a18fc03f9e028e13e9a02068a09b62"
+  },
+  "D:\\plethora-bit-starter\\creative-bits\\osmos.js": {
+    "mtime": 1779929434.220974,
+    "hash": "3674cdbef1c30b929f0d8a525d21d62d"
+  },
+  "D:\\plethora-bit-starter\\creative-bits\\pulse_room.js": {
+    "mtime": 1779929434.220974,
+    "hash": "ab95a7dbc550270f8128fb232b14d67b"
+  },
+  "D:\\plethora-bit-starter\\creative-bits\\rez.js": {
+    "mtime": 1779929434.221974,
+    "hash": "0c6ece87314e7488a6611a791381c21b"
+  },
+  "D:\\plethora-bit-starter\\creative-bits\\teamlab.js": {
+    "mtime": 1779929434.221974,
+    "hash": "222effeab80b6fc6d156578782c6d79a"
+  },
+  "D:\\plethora-bit-starter\\creative-bits\\yellowtail.js": {
+    "mtime": 1779929434.2229853,
+    "hash": "543d7ab56a329e2d26b5b9085c74e129"
+  },
+  "D:\\plethora-bit-starter\\education_bits\\bayes_trap.js": {
+    "mtime": 1779929434.2239907,
+    "hash": "2223a405c67f5f070852e1c29d15840d"
+  },
+  "D:\\plethora-bit-starter\\education_bits\\binary_counter.js": {
+    "mtime": 1779929434.22498,
+    "hash": "79f61ff5b7159fe400c47bec66a40d6d"
+  },
+  "D:\\plethora-bit-starter\\education_bits\\breathing_guide.js": {
+    "mtime": 1779929434.22498,
+    "hash": "61b89d668fa02c91b4ab741cd3d8321b"
+  },
+  "D:\\plethora-bit-starter\\education_bits\\calorie_density.js": {
+    "mtime": 1779929434.2259803,
+    "hash": "814e9f7925846a37b268aea0ae1fa43c"
+  },
+  "D:\\plethora-bit-starter\\education_bits\\change_blindness.js": {
+    "mtime": 1779929434.2269828,
+    "hash": "7fc0837c7abe74bd92da190e7ba5dc5d"
+  },
+  "D:\\plethora-bit-starter\\education_bits\\compound_interest.js": {
+    "mtime": 1779929434.2269828,
+    "hash": "054f60b223fc59caf4b92b4968c00f30"
+  },
+  "D:\\plethora-bit-starter\\education_bits\\credit_card_spiral.js": {
+    "mtime": 1779929434.2279809,
+    "hash": "2e10c3c7fc8852ad99816a90f1e28299"
+  },
+  "D:\\plethora-bit-starter\\education_bits\\doppler_effect.js": {
+    "mtime": 1779929434.2289832,
+    "hash": "dff2d65870d622becadc5c13ad82528b"
+  },
+  "D:\\plethora-bit-starter\\education_bits\\fourier_wave.js": {
+    "mtime": 1779929434.2289832,
+    "hash": "363291a80cd841ca3ce6885d9b897434"
+  },
+  "D:\\plethora-bit-starter\\education_bits\\inflation_timeline.js": {
+    "mtime": 1779929434.230981,
+    "hash": "398a76dec8a2c3708dab84537294d199"
+  },
+  "D:\\plethora-bit-starter\\education_bits\\pendulum_wave.js": {
+    "mtime": 1779929434.230981,
+    "hash": "a6d7ed37e058f899b75c0a95c5f974f0"
+  },
+  "D:\\plethora-bit-starter\\education_bits\\pitch_finder.js": {
+    "mtime": 1779929434.2320096,
+    "hash": "51e1470ddce11b3945386c9cb2044463"
+  },
+  "D:\\plethora-bit-starter\\education_bits\\prime_sieve.js": {
+    "mtime": 1779929434.2320096,
+    "hash": "b9678fb7891c115b1aa4922808810b63"
+  },
+  "D:\\plethora-bit-starter\\education_bits\\sleep_cycles.js": {
+    "mtime": 1779929434.23302,
+    "hash": "737cb40b4d3559aec81ae67ab510cc07"
+  },
+  "D:\\plethora-bit-starter\\education_bits\\sorting_race.js": {
+    "mtime": 1779929434.23302,
+    "hash": "90e621be134f53d4a80ffc117ff62337"
+  },
+  "D:\\plethora-bit-starter\\education_bits\\stroop_effect.js": {
+    "mtime": 1779929434.2340188,
+    "hash": "74f63c18abadc1b2283ca894afaf7a21"
+  },
+  "D:\\plethora-bit-starter\\example_bits\\aurora_tunnel.js": {
+    "mtime": 1779929434.2350223,
+    "hash": "6eb4a74bf4e4dfa670894ffe86785f45"
+  },
+  "D:\\plethora-bit-starter\\example_bits\\ballpit_bg.js": {
+    "mtime": 1779929434.2360215,
+    "hash": "af458e3e37d157b93b84d5cf21c5f2ec"
+  },
+  "D:\\plethora-bit-starter\\example_bits\\beat_mixer.js": {
+    "mtime": 1779929434.2360215,
+    "hash": "9d86ac2244d58bfb7681e8dff3804aa2"
+  },
+  "D:\\plethora-bit-starter\\example_bits\\blackhole_bg.js": {
+    "mtime": 1779929434.2370236,
+    "hash": "309888946df5160f23f884acfd3a76bd"
+  },
+  "D:\\plethora-bit-starter\\example_bits\\crystal_geode.js": {
+    "mtime": 1779929434.2370236,
+    "hash": "4a991e969ef670e29f14bd35248b6c27"
+  },
+  "D:\\plethora-bit-starter\\example_bits\\dinosaur_coloring.js": {
+    "mtime": 1779929434.2393909,
+    "hash": "a4b178e3a3dc1eecec12012674749509"
+  },
+  "D:\\plethora-bit-starter\\example_bits\\drumkit.js": {
+    "mtime": 1779929434.2403903,
+    "hash": "5b2d7528d9b292db73679b06b80e79a3"
+  },
+  "D:\\plethora-bit-starter\\example_bits\\fish_coloring.js": {
+    "mtime": 1779929434.2423882,
+    "hash": "0a4bec3e54397b66e0f968bb5f1d5a82"
+  },
+  "D:\\plethora-bit-starter\\example_bits\\galaxy_bg.js": {
+    "mtime": 1779929434.2433882,
+    "hash": "187aa1bbdefcdd5c54f4a09ed720fa2c"
+  },
+  "D:\\plethora-bit-starter\\example_bits\\geowarp_bg.js": {
+    "mtime": 1779929434.2433882,
+    "hash": "92a67fe9d893568e1811bad4a19cb647"
+  },
+  "D:\\plethora-bit-starter\\example_bits\\helix_flow.js": {
+    "mtime": 1779929434.244388,
+    "hash": "fb09cf916f4250b6b68222a663ca09c1"
+  },
+  "D:\\plethora-bit-starter\\example_bits\\hyperspeed_bg.js": {
+    "mtime": 1779929434.245388,
+    "hash": "15aa6c2fbb1c9011353951a177d51d94"
+  },
+  "D:\\plethora-bit-starter\\example_bits\\liberty_coloring.js": {
+    "mtime": 1779929434.2483878,
+    "hash": "5cbe4f553fd78ef97bdb20c37f773cea"
+  },
+  "D:\\plethora-bit-starter\\example_bits\\liquid_chrome.js": {
+    "mtime": 1779929434.2483878,
+    "hash": "9da5f5347373765f7bca2651c8d746be"
+  },
+  "D:\\plethora-bit-starter\\example_bits\\mandala_coloring.js": {
+    "mtime": 1779929434.251388,
+    "hash": "9c211a9638f855320845736d12a5585c"
+  },
+  "D:\\plethora-bit-starter\\example_bits\\mario_rajasthan.js": {
+    "mtime": 1779929434.25239,
+    "hash": "7ef0358747413a6e96b3aa1bfe993e66"
+  },
+  "D:\\plethora-bit-starter\\example_bits\\metaballs_bg.js": {
+    "mtime": 1779929434.2533882,
+    "hash": "9f7fccec6cef750c682abb1adae10a94"
+  },
+  "D:\\plethora-bit-starter\\example_bits\\mushroom_coloring.js": {
+    "mtime": 1779929434.254388,
+    "hash": "c8220780408dc4d6cbb52b42dc297237"
+  },
+  "D:\\plethora-bit-starter\\example_bits\\mushroom_forest_coloring.js": {
+    "mtime": 1779929434.2573879,
+    "hash": "d70d9d3930aa81b7f471ce6eb13d9caf"
+  },
+  "D:\\plethora-bit-starter\\example_bits\\neon_organism.js": {
+    "mtime": 1779929434.2573879,
+    "hash": "d56d603f92d3db529be4e6ac819843b9"
+  },
+  "D:\\plethora-bit-starter\\example_bits\\silk_bg.js": {
+    "mtime": 1779929434.25839,
+    "hash": "3af56f926fc4b92f1e8c00bb30a7c92d"
+  },
+  "D:\\plethora-bit-starter\\example_bits\\threads_bg.js": {
+    "mtime": 1779929434.25939,
+    "hash": "984c47bf2cd178b32623b0dface75c90"
+  },
+  "D:\\plethora-bit-starter\\game_bits\\ammo_diagnostic.js": {
+    "mtime": 1779929434.2633946,
+    "hash": "dc78ded2a9c6b65fd587005f557c72f3"
+  },
+  "D:\\plethora-bit-starter\\game_bits\\asteroid_drift.js": {
+    "mtime": 1779929434.2633946,
+    "hash": "762184b447ac5d808ab7089a1cb82a53"
+  },
+  "D:\\plethora-bit-starter\\game_bits\\domino_chain.js": {
+    "mtime": 1779929434.2643945,
+    "hash": "aac1c51296cfe28e831e0c2ce6582baa"
+  },
+  "D:\\plethora-bit-starter\\game_bits\\ice_stack.js": {
+    "mtime": 1779929434.265396,
+    "hash": "e402e0f0ccada5f5de1fb865f1d8d44a"
+  },
+  "D:\\plethora-bit-starter\\game_bits\\marble_run.js": {
+    "mtime": 1779929434.2663977,
+    "hash": "4cefc8f42d1226c483309bb7571212dc"
+  },
+  "D:\\plethora-bit-starter\\game_bits\\pc_ammo_diagnostic.js": {
+    "mtime": 1779929434.2663977,
+    "hash": "af27b7e42bdc9ac7ef16884c3c0a7702"
+  },
+  "D:\\plethora-bit-starter\\game_bits\\planet_hop.js": {
+    "mtime": 1779929434.2673972,
+    "hash": "e4a060ea870ec45ae97e243ab4bd7e41"
+  },
+  "D:\\plethora-bit-starter\\game_bits\\tower_smash.js": {
+    "mtime": 1779929434.2684002,
+    "hash": "37a0424de349d5660c34db6eb37faba5"
+  },
+  "D:\\plethora-bit-starter\\generated\\binary-edge-field.js": {
+    "mtime": 1779929434.2714195,
+    "hash": "1b570be0d770a7ed4474482acdc0886b"
+  },
+  "D:\\plethora-bit-starter\\generated\\feedback-face-tunnel.js": {
+    "mtime": 1779929434.2714195,
+    "hash": "1c9c180a35710ff76406a179230a1767"
+  },
+  "D:\\plethora-bit-starter\\generated\\gesture-forge.js": {
+    "mtime": 1779929434.2724054,
+    "hash": "aa4b9fc571f420af0179ab83298355c1"
+  },
+  "D:\\plethora-bit-starter\\generated\\hand-chop-synth.js": {
+    "mtime": 1779929434.2724054,
+    "hash": "c9e3b4eea664e4124946cd6cab0bcbf5"
+  },
+  "D:\\plethora-bit-starter\\generated\\hand-frame-alchemy.js": {
+    "mtime": 1779929434.2733967,
+    "hash": "c32dbeea051293a56ef5276fc03ffd89"
+  },
+  "D:\\plethora-bit-starter\\generated\\hand-keypoints-sanity.js": {
+    "mtime": 1779929434.2743945,
+    "hash": "3ac068094da2e6abfeb9b7525766e160"
+  },
+  "D:\\plethora-bit-starter\\generated\\kinect-ghost.js": {
+    "mtime": 1779929434.2748983,
+    "hash": "ed176cf4b6ed41b5344c786a37fd8897"
+  },
+  "D:\\plethora-bit-starter\\generated\\metaball-pinch-field.js": {
+    "mtime": 1779929434.2748983,
+    "hash": "a7e57fc55721d1eecbf125c7f1d25564"
+  },
+  "D:\\plethora-bit-starter\\generated\\orbital-junkyard.js": {
+    "mtime": 1779929434.275903,
+    "hash": "4e6574843b9fb863f805525e9a6944db"
+  },
+  "D:\\plethora-bit-starter\\generated\\pinch-bubble.js": {
+    "mtime": 1779929434.275903,
+    "hash": "e5f337ac8c71f949dd29d0e7ea4d1aab"
+  },
+  "D:\\plethora-bit-starter\\generated\\sop-wireframe-mask.js": {
+    "mtime": 1779929434.2769039,
+    "hash": "f7e3df0e48754ab5263c114b0e18ac42"
+  },
+  "D:\\plethora-bit-starter\\generated\\thermal-feedback-mirror.js": {
+    "mtime": 1779929434.277903,
+    "hash": "79020184a0cc7b143d01dae4b0d57bf5"
+  },
+  "D:\\plethora-bit-starter\\generated\\thermal-hand-frame.js": {
+    "mtime": 1779929434.277903,
+    "hash": "47059d767023474d7c0985e130f40202"
+  },
+  "D:\\plethora-bit-starter\\jsgame-bits\\1024-moves.js": {
+    "mtime": 1779929434.393535,
+    "hash": "97d54a79834bf4f5a8ffe29a4c12621b"
+  },
+  "D:\\plethora-bit-starter\\jsgame-bits\\backcountry.js": {
+    "mtime": 1779929434.3945348,
+    "hash": "ef9c2ee0f54a2eb63334c9f5531ea659"
+  },
+  "D:\\plethora-bit-starter\\jsgame-bits\\blitz-tactics.js": {
+    "mtime": 1779929434.3955355,
+    "hash": "e0161a45f91de7603fb6464bc316782e"
+  },
+  "D:\\plethora-bit-starter\\jsgame-bits\\chroma-incident.js": {
+    "mtime": 1779929434.3965354,
+    "hash": "6cd330199b5f4c77322299ca7b40525e"
+  },
+  "D:\\plethora-bit-starter\\jsgame-bits\\elematter.js": {
+    "mtime": 1779929434.3975358,
+    "hash": "d2d0fc4f661a40f83f3ee787e8c94a19"
+  },
+  "D:\\plethora-bit-starter\\jsgame-bits\\enjoy-sunshine.js": {
+    "mtime": 1779929434.399536,
+    "hash": "e6e1645b6a7328737a9304b90d98b619"
+  },
+  "D:\\plethora-bit-starter\\jsgame-bits\\enmeshed.js": {
+    "mtime": 1779929434.399536,
+    "hash": "764781026b66e3213e8265ff2c3e2251"
+  },
+  "D:\\plethora-bit-starter\\jsgame-bits\\jump-n-bump.js": {
+    "mtime": 1779929434.4005344,
+    "hash": "9853285735f2437f36d743e0f0307921"
+  },
+  "D:\\plethora-bit-starter\\jsgame-bits\\lost-treasure.js": {
+    "mtime": 1779929434.401538,
+    "hash": "464a9d2f54c423d3948e61f1e092dd65"
+  },
+  "D:\\plethora-bit-starter\\jsgame-bits\\memory-game.js": {
+    "mtime": 1779929434.4025347,
+    "hash": "9c4c292c28ebd5ce4a6104c941d26d3a"
+  },
+  "D:\\plethora-bit-starter\\jsgame-bits\\nano-wirebot.js": {
+    "mtime": 1779929434.4035347,
+    "hash": "c032f1b60e5500a141ce6178b43839dd"
+  },
+  "D:\\plethora-bit-starter\\jsgame-bits\\off-the-line.js": {
+    "mtime": 1779929434.4045348,
+    "hash": "40d79a270875464d0593cc8882f796f7"
+  },
+  "D:\\plethora-bit-starter\\jsgame-bits\\offline-runner.js": {
+    "mtime": 1779929434.4055345,
+    "hash": "a87ee58d5eec6d8e04f890ba5bca4c19"
+  },
+  "D:\\plethora-bit-starter\\jsgame-bits\\oh-flip.js": {
+    "mtime": 1779929434.4055345,
+    "hash": "177b979fd893f6d0e1674c3bb4b05187"
+  },
+  "D:\\plethora-bit-starter\\jsgame-bits\\onoff.js": {
+    "mtime": 1779929434.4065347,
+    "hash": "1215dc26a7e18e48590eef8e21795ab4"
+  },
+  "D:\\plethora-bit-starter\\jsgame-bits\\pest-control.js": {
+    "mtime": 1779929434.4075365,
+    "hash": "e102734594646ca8dd8c53435a22fec8"
+  },
+  "D:\\plethora-bit-starter\\jsgame-bits\\pizza-undelivery.js": {
+    "mtime": 1779929434.408536,
+    "hash": "e11ead0b70c1201074c04aa102a6344d"
+  },
+  "D:\\plethora-bit-starter\\jsgame-bits\\push-back.js": {
+    "mtime": 1779929434.408536,
+    "hash": "5a13d24411afa6af5b390f66f1bf27f5"
+  },
+  "D:\\plethora-bit-starter\\jsgame-bits\\racer.js": {
+    "mtime": 1779929434.4095354,
+    "hash": "5b35add68b06d3d6b22551bdad8b0535"
+  },
+  "D:\\plethora-bit-starter\\jsgame-bits\\rewire.js": {
+    "mtime": 1779929434.4095354,
+    "hash": "4f2e149c8fa08d24abeeb5f08d8b807e"
+  },
+  "D:\\plethora-bit-starter\\jsgame-bits\\spacecraft.js": {
+    "mtime": 1779929434.410535,
+    "hash": "2bc0225488cffa6a486df07f820a2564"
+  },
+  "D:\\plethora-bit-starter\\jsgame-bits\\swagshot.js": {
+    "mtime": 1779929434.4115348,
+    "hash": "5c15cd79741f539c87ad94c473369ef3"
+  },
+  "D:\\plethora-bit-starter\\jsgame-bits\\underrun.js": {
+    "mtime": 1779929434.412535,
+    "hash": "12e23ae3ba0bd6b139200ff6f30b19e2"
+  },
+  "D:\\plethora-bit-starter\\jsgame-bits\\uno.js": {
+    "mtime": 1779929434.412535,
+    "hash": "ba30d519c59d4fbed5f3b0bed57027d9"
+  },
+  "D:\\plethora-bit-starter\\jsgame-bits\\vier.js": {
+    "mtime": 1779929434.4145362,
+    "hash": "3b7639a7c1f1aa6c420f54f32d0c8a0c"
+  },
+  "D:\\plethora-bit-starter\\jsgame-bits\\wandering-wraith.js": {
+    "mtime": 1779929434.4155395,
+    "hash": "2cb04bc61c35519a5036752ba3efcb4a"
+  },
+  "D:\\plethora-bit-starter\\jsgame-bits\\way-out.js": {
+    "mtime": 1779929434.4175403,
+    "hash": "d2d3b4b55b3e1e084b2759b03a2b4c10"
+  },
+  "D:\\plethora-bit-starter\\lib\\bit-contract.js": {
+    "mtime": 1779929434.419537,
+    "hash": "a1e218424900a4d73acafd6f798fcd3a"
+  },
+  "D:\\plethora-bit-starter\\puzzle-bits\\2048.js": {
+    "mtime": 1779929434.4305394,
+    "hash": "364ad8e0b24c8d4800242f5fbed73cc7"
+  },
+  "D:\\plethora-bit-starter\\puzzle-bits\\akari.js": {
+    "mtime": 1779929434.4315379,
+    "hash": "34d87822208cccff07ae62ff3a227f75"
+  },
+  "D:\\plethora-bit-starter\\puzzle-bits\\aqre.js": {
+    "mtime": 1779929434.4325376,
+    "hash": "e37aad8e10b063842cb9af6fbb8698c0"
+  },
+  "D:\\plethora-bit-starter\\puzzle-bits\\aquarium.js": {
+    "mtime": 1779929434.4325376,
+    "hash": "fd2f9e8346e8f90c46f253b018223272"
+  },
+  "D:\\plethora-bit-starter\\puzzle-bits\\balance-loop.js": {
+    "mtime": 1779929434.4335375,
+    "hash": "c16071a6f020502fcdbd2c73f3f31013"
+  },
+  "D:\\plethora-bit-starter\\puzzle-bits\\castle-wall.js": {
+    "mtime": 1779929434.434539,
+    "hash": "682e567d1335318a4843d2f8f00408ea"
+  },
+  "D:\\plethora-bit-starter\\puzzle-bits\\compass.js": {
+    "mtime": 1779929434.435539,
+    "hash": "d5e0f645087eea5fcf1eb5d67cb81eba"
+  },
+  "D:\\plethora-bit-starter\\puzzle-bits\\country-road.js": {
+    "mtime": 1779929434.4365387,
+    "hash": "7de68fc1554f19c3263f961cc738957d"
+  },
+  "D:\\plethora-bit-starter\\puzzle-bits\\fillomino.js": {
+    "mtime": 1779929434.437538,
+    "hash": "b72986488df971c0281c7a0fe0ac1731"
+  },
+  "D:\\plethora-bit-starter\\puzzle-bits\\futoshiki.js": {
+    "mtime": 1779929434.4385376,
+    "hash": "9bd649519a081e10602b8b71a5d07016"
+  },
+  "D:\\plethora-bit-starter\\puzzle-bits\\gen_nurikabe.js": {
+    "mtime": 1779929434.4395378,
+    "hash": "70667d3c4c7c22e0130216ccb98d2817"
+  },
+  "D:\\plethora-bit-starter\\puzzle-bits\\gen_nurikabe2.js": {
+    "mtime": 1779929434.4395378,
+    "hash": "12bebe101ff31974c08e1f1567ed4a32"
+  },
+  "D:\\plethora-bit-starter\\puzzle-bits\\gen_nurikabe3.js": {
+    "mtime": 1779929434.4410436,
+    "hash": "819333b88ac7610d19e2448e6b0372ec"
+  },
+  "D:\\plethora-bit-starter\\puzzle-bits\\gen_nurikabe4.js": {
+    "mtime": 1779929434.44205,
+    "hash": "9ec4df35e897d11a622371614d301a8e"
+  },
+  "D:\\plethora-bit-starter\\puzzle-bits\\gen_nurikabe5.js": {
+    "mtime": 1779929434.44205,
+    "hash": "a99a7e40d0cbccaba85a36a877872e69"
+  },
+  "D:\\plethora-bit-starter\\puzzle-bits\\gen_nurikabe6.js": {
+    "mtime": 1779929434.4430497,
+    "hash": "1c332fab146ad7f7fccb199fde17223b"
+  },
+  "D:\\plethora-bit-starter\\puzzle-bits\\gen_nurikabe7.js": {
+    "mtime": 1779929434.4430497,
+    "hash": "d495248a6681cec121b9fdaa8ab023d6"
+  },
+  "D:\\plethora-bit-starter\\puzzle-bits\\gen_nurikabe8.js": {
+    "mtime": 1779929434.4440508,
+    "hash": "db5176c9a5cba7218906bce4876658ed"
+  },
+  "D:\\plethora-bit-starter\\puzzle-bits\\gokigen.js": {
+    "mtime": 1779929434.445051,
+    "hash": "84f9cc7c060c0ef222c9d8af99d11e29"
+  },
+  "D:\\plethora-bit-starter\\puzzle-bits\\hakoiri.js": {
+    "mtime": 1779929434.4460526,
+    "hash": "af691ecbeda63cd95311f43e5d912e53"
+  },
+  "D:\\plethora-bit-starter\\puzzle-bits\\hanare-gumi.js": {
+    "mtime": 1779929434.447065,
+    "hash": "0ac236c6a146cab054f59b0e66e1738b"
+  },
+  "D:\\plethora-bit-starter\\puzzle-bits\\heyawake.js": {
+    "mtime": 1779929434.448053,
+    "hash": "22ae40a81dabfa32ebc4c7d9fd0550c6"
+  },
+  "D:\\plethora-bit-starter\\puzzle-bits\\hidato.js": {
+    "mtime": 1779929434.44906,
+    "hash": "3efe4f48ac5b609f7599242e2bfd64b2"
+  },
+  "D:\\plethora-bit-starter\\puzzle-bits\\hitori.js": {
+    "mtime": 1779929434.4500508,
+    "hash": "6f87f0d4a73c69a824604ae0db3f465c"
+  },
+  "D:\\plethora-bit-starter\\puzzle-bits\\kakuro.js": {
+    "mtime": 1779929434.4510548,
+    "hash": "7af18668d7580d9b08c8ce2c29d4fe1b"
+  },
+  "D:\\plethora-bit-starter\\puzzle-bits\\killer-sudoku.js": {
+    "mtime": 1779929434.452055,
+    "hash": "17dc1c0bede8d0fceacddc292c0f0318"
+  },
+  "D:\\plethora-bit-starter\\puzzle-bits\\kurodoko.js": {
+    "mtime": 1779929434.4530559,
+    "hash": "389f0e7b8cdc75d348f10af8d85dd6e0"
+  },
+  "D:\\plethora-bit-starter\\puzzle-bits\\kurotto.js": {
+    "mtime": 1779929434.4540522,
+    "hash": "41f45db09b478e35aea484b8366d8ae8"
+  },
+  "D:\\plethora-bit-starter\\puzzle-bits\\lits.js": {
+    "mtime": 1779929434.455052,
+    "hash": "4c611c26fec147a7d6975a7d848302cd"
+  },
+  "D:\\plethora-bit-starter\\puzzle-bits\\magnets.js": {
+    "mtime": 1779929434.4560533,
+    "hash": "647a58e11cff3d2be6c7c9eaff37eac4"
+  },
+  "D:\\plethora-bit-starter\\puzzle-bits\\masyu.js": {
+    "mtime": 1779929434.4570544,
+    "hash": "e6b1fd171d101bbd6632ba6798d673d9"
+  },
+  "D:\\plethora-bit-starter\\puzzle-bits\\mejilink.js": {
+    "mtime": 1779929434.4580524,
+    "hash": "ff5bab327f772a6dd6ca97fd386d2751"
+  },
+  "D:\\plethora-bit-starter\\puzzle-bits\\minesweeper.js": {
+    "mtime": 1779929434.4580524,
+    "hash": "38a93cfd61ae7d77e0c6a0b3358531dc"
+  },
+  "D:\\plethora-bit-starter\\puzzle-bits\\nagenawa.js": {
+    "mtime": 1779929434.4600804,
+    "hash": "e15e4acccfa504603b6e075f61a42861"
+  },
+  "D:\\plethora-bit-starter\\puzzle-bits\\nonogram-color.js": {
+    "mtime": 1779929434.4600804,
+    "hash": "ec324b0d895e773cee45c940f77ff268"
+  },
+  "D:\\plethora-bit-starter\\puzzle-bits\\nonogram.js": {
+    "mtime": 1779929434.4620605,
+    "hash": "ee74a04f45a9b124ddc07da3d4f127b4"
+  },
+  "D:\\plethora-bit-starter\\puzzle-bits\\numberlink.js": {
+    "mtime": 1779929434.4630632,
+    "hash": "0264d18dfce73405e4146a54fcef5b37"
+  },
+  "D:\\plethora-bit-starter\\puzzle-bits\\nurikabe.js": {
+    "mtime": 1779929434.4630632,
+    "hash": "226f7002bf6b43606988b7913b988f2f"
+  },
+  "D:\\plethora-bit-starter\\puzzle-bits\\pentominous.js": {
+    "mtime": 1779929434.4650633,
+    "hash": "82a3838c8bfa0f27d7492c9cd6c68f45"
+  },
+  "D:\\plethora-bit-starter\\puzzle-bits\\pipelink.js": {
+    "mtime": 1779929434.4660652,
+    "hash": "ecd38d5cb922b0e979f0401150c38d30"
+  },
+  "D:\\plethora-bit-starter\\puzzle-bits\\ripple-effect.js": {
+    "mtime": 1779929434.4660652,
+    "hash": "1f739a5eb2f89b28a4f492317891d4ab"
+  },
+  "D:\\plethora-bit-starter\\puzzle-bits\\shakashaka.js": {
+    "mtime": 1779929434.4670622,
+    "hash": "502b066f4128bfdfd0601c59bcd64614"
+  },
+  "D:\\plethora-bit-starter\\puzzle-bits\\slitherlink.js": {
+    "mtime": 1779929434.4680612,
+    "hash": "ff8cf10e58467d698645b72b7028e8a1"
+  },
+  "D:\\plethora-bit-starter\\puzzle-bits\\solve_all.js": {
+    "mtime": 1779929434.4690626,
+    "hash": "3d7e5a07a831ec64f32d63eaf35c5c7a"
+  },
+  "D:\\plethora-bit-starter\\puzzle-bits\\statue-park.js": {
+    "mtime": 1779929434.470062,
+    "hash": "6871d3e2c759c7d8b1eea3c6f81243a6"
+  },
+  "D:\\plethora-bit-starter\\puzzle-bits\\str8ts.js": {
+    "mtime": 1779929434.4710636,
+    "hash": "76d9d6f0d67ea5b29af006bee31fbf9d"
+  },
+  "D:\\plethora-bit-starter\\puzzle-bits\\sudoku-x.js": {
+    "mtime": 1779929434.4721012,
+    "hash": "e8054a5f9c44ec6c232a80a590576bee"
+  },
+  "D:\\plethora-bit-starter\\puzzle-bits\\sudoku.js": {
+    "mtime": 1779929434.4721012,
+    "hash": "88dfd9b41d487a2e6d73301b924a1d39"
+  },
+  "D:\\plethora-bit-starter\\puzzle-bits\\suguru.js": {
+    "mtime": 1779929434.4730644,
+    "hash": "c0bf69e3275f37b5b98aa7c9b5d71948"
+  },
+  "D:\\plethora-bit-starter\\puzzle-bits\\tapa.js": {
+    "mtime": 1779929434.4745708,
+    "hash": "6a680660e838ed62e8ffe6feb34eb3bb"
+  },
+  "D:\\plethora-bit-starter\\puzzle-bits\\tentai-show.js": {
+    "mtime": 1779929434.47558,
+    "hash": "b51d15fca8518921484c94f72263544a"
+  },
+  "D:\\plethora-bit-starter\\puzzle-bits\\yajilin.js": {
+    "mtime": 1779929434.4765837,
+    "hash": "90a31cd9c8624a0dc1742c62dea15427"
+  },
+  "D:\\plethora-bit-starter\\puzzle-bits\\yosenabe.js": {
+    "mtime": 1779929434.4785829,
+    "hash": "aac150fafaff3e4bbef21aa853a2b824"
+  },
+  "D:\\plethora-bit-starter\\scripts\\check-package.js": {
+    "mtime": 1779929434.4805963,
+    "hash": "9346ec54997abdd9aee700f9c7ca714b"
+  },
+  "D:\\plethora-bit-starter\\scripts\\make-td-bits.js": {
+    "mtime": 1779929434.4815862,
+    "hash": "465a47f7ab5ea16d28b4ca3869f90e6a"
+  },
+  "D:\\plethora-bit-starter\\src\\index.js": {
+    "mtime": 1779929434.4860506,
+    "hash": "2bc0225488cffa6a486df07f820a2564"
+  },
+  "D:\\plethora-bit-starter\\webgpu-bits\\mercury.js": {
+    "mtime": 1779929434.4945796,
+    "hash": "c104b3ed277d16d0d3f840beeca6c6f9"
+  },
+  "D:\\plethora-bit-starter\\webgpu-bits\\pylons.js": {
+    "mtime": 1779929434.495572,
+    "hash": "705adc7c37ee8ca2ba0d9b7e34b64158"
+  },
+  "D:\\plethora-bit-starter\\zip-build\\main.js": {
+    "mtime": 1779929434.500569,
+    "hash": "6f73471efb24d4e9c600ffead401d53b"
+  },
+  "D:\\plethora-bit-starter\\zip-build\\surrealutopia.js": {
+    "mtime": 1779929434.502577,
+    "hash": "3937c004b00f3a31f9dd21c7f7a4929f"
+  },
+  "D:\\plethora-bit-starter\\BITS_CATALOGUE.md": {
+    "mtime": 1779929434.148304,
+    "hash": "43891e84eb1f7361333708d6b5c4c5cf"
+  },
+  "D:\\plethora-bit-starter\\BIT_BEST_PRACTICES.md": {
+    "mtime": 1779929434.149303,
+    "hash": "9283dc57fea1b04f89cef1d924fa6d87"
+  },
+  "D:\\plethora-bit-starter\\CLAUDE.md": {
+    "mtime": 1779929434.1506896,
+    "hash": "7d64191d9c947dd6e6fc1cf904d44f9a"
+  },
+  "D:\\plethora-bit-starter\\mushroom_b64.txt": {
+    "mtime": 1779929434.4245355,
+    "hash": "8a7adaef5588a39f6a4be76aea6cbc0b"
+  },
+  "D:\\plethora-bit-starter\\README.md": {
+    "mtime": 1779944090.967537,
+    "hash": "8c80074e2fbc84944779eedb6afbb5be"
+  },
+  "D:\\plethora-bit-starter\\mushroom.png": {
+    "mtime": 1779929434.4235337,
+    "hash": "df859d2876eaae2420332d04086c298a"
+  },
+  "D:\\plethora-bit-starter\\coloringbook\\canva-black-and-white-illustrated-coloring-page-dinosaur-a4-fJCeJ297uD8.jpg": {
+    "mtime": 1779929434.2048755,
+    "hash": "fe7fedc0a9667274c478f04cf232decf"
+  },
+  "D:\\plethora-bit-starter\\coloringbook\\canva-black-and-white-illustrated-coloring-page-dinosaur-a4-fJCeJ297uD8.png": {
+    "mtime": 1779929434.2058775,
+    "hash": "f2414c7e1bb1554caa143218158c5a0e"
+  },
+  "D:\\plethora-bit-starter\\coloringbook\\FishOnPage.png": {
+    "mtime": 1779929434.199879,
+    "hash": "9d4c0ce150e735e4506c99d7851a41de"
+  },
+  "D:\\plethora-bit-starter\\coloringbook\\FishOnPage.webp": {
+    "mtime": 1779929434.2008793,
+    "hash": "0c7adc68c0046f8ea431aa4b99c82d63"
+  },
+  "D:\\plethora-bit-starter\\coloringbook\\il_570xN.1553473561_5e0w.png": {
+    "mtime": 1779929434.207891,
+    "hash": "6cc7576427c21ea306c3ecbcf3c9681e"
+  },
+  "D:\\plethora-bit-starter\\coloringbook\\il_570xN.1553473561_5e0w.webp": {
+    "mtime": 1779929434.208877,
+    "hash": "af10d2a3621d27371ebd92432428328d"
+  },
+  "D:\\plethora-bit-starter\\coloringbook\\liberty.png": {
+    "mtime": 1779929434.2119737,
+    "hash": "172dbf6dbd650aa0f50e2701cb8238bf"
+  },
+  "D:\\plethora-bit-starter\\coloringbook\\liberty.webp": {
+    "mtime": 1779929434.212976,
+    "hash": "5eddc3e9320202bc16b2313763424657"
+  },
+  "D:\\plethora-bit-starter\\coloringbook\\lotofomushrooms.png": {
+    "mtime": 1779929434.2149725,
+    "hash": "ae4c825174434dcaa1851cf181f7429e"
+  },
+  "D:\\plethora-bit-starter\\coloringbook\\lotofomushrooms.webp": {
+    "mtime": 1779929434.2169735,
+    "hash": "e1f4d1b996d7f0d3fabeb7bc23026fce"
+  },
+  "D:\\plethora-bit-starter\\zip-build\\assets\\thatdystopiancity.jpg": {
+    "mtime": 1779929434.4995704,
+    "hash": "ff2b1cb6eda6d8adf2c8d394fecceb7e"
+  }
+}

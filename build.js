@@ -1,4 +1,14 @@
-const esbuild = require('esbuild');
+let esbuild;
+try {
+  esbuild = require('esbuild');
+} catch (error) {
+  if (error && error.code === 'MODULE_NOT_FOUND' && /esbuild/.test(error.message || '')) {
+    console.error('Missing dependency: esbuild.');
+    console.error('Run `npm ci` in this folder, then run `npm run build` again. If package-lock.json is missing, run `npm install` once.');
+    process.exit(1);
+  }
+  throw error;
+}
 const fs = require('fs');
 const {
   BIT_MAX_PACKAGE_BYTES,
