@@ -37,7 +37,12 @@ const ctx = esbuild.context({
   format: 'iife',
   outfile: 'dist/bit.js',
   target: ['es6'],
-  minify: !watch,
+  // Identifier minification causes the Plethora agent upload endpoint's
+  // loader-alias scan to misfire ("unsupported remote resources") on bits
+  // that never call loadScript/importModule/loadFont at all. Whitespace and
+  // syntax minification are unaffected, so keep those for size.
+  minifyWhitespace: !watch,
+  minifySyntax: !watch,
   logLevel: 'info',
 });
 
